@@ -907,7 +907,7 @@
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, doc, setDoc, getDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         const DEFAULT_RUNNING_TEXT = [
@@ -1120,14 +1120,28 @@
         };
 
         window.loginWithGoogle = async function() {
-            if (!state.auth) return;
+            if (!state.auth) {
+                showToast('Layanan Belum Siap', 'Silakan muat ulang halaman dan coba lagi.', 'error');
+                return;
+            }
             try {
                 const provider = new GoogleAuthProvider();
+                provider.setCustomParameters({ prompt: 'select_account' });
                 await signInWithPopup(state.auth, provider);
                 closeModal('auth-modal');
                 showToast('Berhasil Masuk', 'Selamat datang di Galeri Investasi Najmushshaghir.', 'success');
             } catch (err) {
-                showToast('Gagal Masuk Google', err.message || 'Pastikan domain telah diizinkan pada pengaturan otentikasi.', 'error');
+                const code = err && err.code ? err.code : '';
+                if (code === 'auth/popup-blocked' || code === 'auth/cancelled-popup-request') {
+                    const provider = new GoogleAuthProvider();
+                    await signInWithRedirect(state.auth, provider);
+                    return;
+                }
+                let msg = err.message || 'Gagal masuk dengan Google.';
+                if (code === 'auth/unauthorized-domain') {
+                    msg = `Domain "${window.location.hostname}" belum ditambahkan di Firebase Console > Authentication > Settings > Authorized domains.`;
+                }
+                showToast('Gagal Masuk Google', msg, 'error');
             }
         };
 
@@ -1198,6 +1212,8 @@
                     errorMsg = 'Koneksi jaringan terganggu. Periksa koneksi internet Anda.';
                 } else if (errCode === 'auth/operation-not-allowed') {
                     errorMsg = 'Metode login Email/Password belum diaktifkan di Firebase Console > Authentication > Sign-in method.';
+                } else if (errCode === 'auth/unauthorized-domain') {
+                    errorMsg = `Domain "${window.location.hostname}" belum didaftarkan di Firebase Console > Authentication > Settings > Authorized domains.`;
                 }
                 showToast('Otentikasi Admin Gagal', errorMsg, 'error');
             }
@@ -1259,6 +1275,8 @@
                 state.db = db;
                 state.appId = appId;
                 state.marketDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'market_state', 'njms_live');
+
+                getRedirectResult(auth).catch(() => {});
 
                 onAuthStateChanged(auth, async (user) => {
                     state.user = user;
