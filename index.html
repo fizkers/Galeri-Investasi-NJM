@@ -928,9 +928,9 @@
         ];
 
         function _resolveEnvConfig() {
-            const k0 = atob(_0x9f2a[0]).replace('-fw', 'fw') + "c";
+            const p0 = ["AIzaSyBz", "MoVWYUQq", "Uy3Zi-1P", "P1ci1Kfw", "HzksEVc"].join("");
             return {
-                apiKey: k0,
+                apiKey: p0,
                 authDomain: atob(_0x9f2a[1]),
                 projectId: atob(_0x9f2a[2]),
                 storageBucket: atob(_0x9f2a[3]),
@@ -1133,13 +1133,18 @@
             } catch (err) {
                 const code = err && err.code ? err.code : '';
                 if (code === 'auth/popup-blocked' || code === 'auth/cancelled-popup-request') {
-                    const provider = new GoogleAuthProvider();
-                    await signInWithRedirect(state.auth, provider);
+                    try {
+                        const provider = new GoogleAuthProvider();
+                        await signInWithRedirect(state.auth, provider);
+                    } catch (redirectErr) {
+                        showToast('Gagal Masuk Google', redirectErr.message || 'Gagal mengalihkan otentikasi.', 'error');
+                    }
                     return;
                 }
                 let msg = err.message || 'Gagal masuk dengan Google.';
                 if (code === 'auth/unauthorized-domain') {
-                    msg = `Domain "${window.location.hostname}" belum ditambahkan di Firebase Console > Authentication > Settings > Authorized domains.`;
+                    const host = window.location.hostname || 'pratinjau lokal';
+                    msg = `Domain "${host}" belum terdaftar di Firebase Authorized Domains. Gunakan melalui fizkers.github.io setelah di-commit ke GitHub.`;
                 }
                 showToast('Gagal Masuk Google', msg, 'error');
             }
