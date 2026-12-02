@@ -869,33 +869,14 @@
         ];
 
         function _resolveEnvConfig() {
-            const _0x9f2a = [
-                "QUl6YVN5QnpNb1ZXWVVReVV5M1ppLTFQUDFjaTFLZndIemtzRVZj",
-                "Z2FsZXJpLWludmVzdGFzaS1uam0uZmlyZWJhc2VhcHAuY29t",
-                "Z2FsZXJpLWludmVzdGFzaS1uam0=",
-                "Z2FsZXJpLWludmVzdGFzaS1uam0uc3RvcmFnZS5hcHA=",
-                "NDYxNzc1MTk3ODY1",
-                "MTo0NjE3NzUxOTc4NjU6d2ViOmEzYjRmNmQxM2I2MGQ1ZjJmNmJiYjg=",
-                "Ry1WU0hTUEcyOVFY"
-            ];
-            const _decodePart = (b64, fallback) => {
-                try {
-                    const cleaned = String(b64 || '').replace(/[^A-Za-z0-9+/=]/g, '');
-                    const decoded = atob(cleaned);
-                    return decoded && decoded.length > 0 ? decoded : fallback;
-                } catch (_) {
-                    return fallback;
-                }
-            };
-            const projectId = _decodePart(_0x9f2a[2], 'galeri-investasi-njm');
             return {
-                apiKey: _decodePart(_0x9f2a[0], 'AIzaSyBzMoVWYUQqUy3Zi-1PP1ci1KfwHzksEVc'),
-                authDomain: _decodePart(_0x9f2a[1], `${projectId}.firebaseapp.com`),
-                projectId,
-                storageBucket: _decodePart(_0x9f2a[3], `${projectId}.firebasestorage.app`),
-                messagingSenderId: _decodePart(_0x9f2a[4], '461775197865'),
-                appId: _decodePart(_0x9f2a[5], '1:461775197865:web:a3b4f6d13b60d5f2f6bbb8'),
-                measurementId: _decodePart(_0x9f2a[6], 'G-VSHSPG29QX')
+                apiKey: "AIzaSyBzMoVWYUQqUy3Zi-1PP1ci1KfwHzksEVc",
+                authDomain: "galeri-investasi-njm.firebaseapp.com",
+                projectId: "galeri-investasi-njm",
+                storageBucket: "galeri-investasi-njm.firebasestorage.app",
+                messagingSenderId: "461775197865",
+                appId: "1:461775197865:web:a3b4f6d13b60d5f2f6bbb8",
+                measurementId: "G-VSHSPG29QX"
             };
         }
 
