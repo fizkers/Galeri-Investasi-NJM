@@ -950,6 +950,7 @@
                 try {
                     const redirectRes = await getRedirectResult(state.auth);
                     if (redirectRes && redirectRes.user) {
+                        await handleAuthenticatedUser(redirectRes.user);
                         showToast('Berhasil Masuk', `Selamat datang, ${redirectRes.user.displayName || redirectRes.user.email}.`, 'success');
                     }
                 } catch (redirErr) {
@@ -957,10 +958,11 @@
                 }
 
                 onAuthStateChanged(state.auth, async (user) => {
-                    state.user = user || null;
-                    if (state.user) {
-                        await handleAuthenticatedUser(state.user);
+                    if (user) {
+                        state.user = user;
+                        await handleAuthenticatedUser(user);
                     } else {
+                        state.user = null;
                         state.isAdmin = false;
                         state.investorCode = null;
                         state.cashIDR = 0;
@@ -1385,16 +1387,19 @@
                 showToast('Layanan Belum Siap', 'Silakan muat ulang halaman dan coba kembali.', 'error');
                 return;
             }
+            const provider = new GoogleAuthProvider();
+            provider.setCustomParameters({ prompt: 'select_account' });
             try {
-                const provider = new GoogleAuthProvider();
-                provider.setCustomParameters({ prompt: 'select_account' });
-                await signInWithPopup(state.auth, provider);
+                const result = await signInWithPopup(state.auth, provider);
+                if (result && result.user) {
+                    await handleAuthenticatedUser(result.user);
+                }
                 closeModal('auth-modal');
                 showToast('Berhasil Masuk', 'Akun investor Anda telah terhubung.', 'success');
             } catch (err) {
-                if (err?.code === 'auth/popup-blocked' || err?.code === 'auth/cancelled-popup-request') {
+                const code = err?.code || '';
+                if (code === 'auth/popup-blocked' || code === 'auth/cancelled-popup-request' || code === 'auth/operation-not-supported-in-this-environment') {
                     try {
-                        const provider = new GoogleAuthProvider();
                         await signInWithRedirect(state.auth, provider);
                         return;
                     } catch (redirErr) {
@@ -1402,8 +1407,12 @@
                         return;
                     }
                 }
-                if (err?.code === 'auth/unauthorized-domain') {
+                if (code === 'auth/unauthorized-domain') {
                     showToast('Domain Belum Terdaftar', 'Tambahkan domain website Anda di Firebase Console > Authentication > Settings > Authorized domains.', 'error');
+                    return;
+                }
+                if (code === 'auth/popup-closed-by-user') {
+                    showToast('Login Dibatalkan', 'Jendela masuk Google ditutup sebelum selesai.', 'info');
                     return;
                 }
                 showToast('Gagal Masuk Google', err?.message || 'Terjadi kesalahan saat masuk dengan Google.', 'error');
@@ -1424,12 +1433,12 @@
             }
             try {
                 const cred = await signInWithEmailAndPassword(state.auth, email, password);
-                await handleAuthenticatedUser(cred.user);
+                await handleAuthenticatedUser(cred.user, true);
                 closeModal('auth-modal');
                 showToast('Login Admin Berhasil', `Selamat datang, ${cred.user.email}.`, 'success');
             } catch (err) {
                 let msg = err?.message || 'Periksa email dan kata sandi Anda.';
-                if (err?.code === 'auth/invalid-credential' || err?.code === 'auth/user-not-found' || err?.code === 'auth/wrong-password') {
+                if (err?.code === 'auth/invalid-credential' || err?.code === 'auth/user-not-found' || err?.code === 'auth/wrong-password' || err?.code === 'auth/invalid-email') {
                     msg = 'Email atau kata sandi administrator tidak sesuai.';
                 } else if (err?.code === 'auth/operation-not-allowed') {
                     msg = 'Metode login Email/Password belum diaktifkan di Firebase Console > Authentication > Sign-in method.';
@@ -1458,17 +1467,19 @@
             }
         };
 
-        async function handleAuthenticatedUser(user) {
+        async function handleAuthenticatedUser(user, forceAdmin = false) {
             if (!user) return;
             state.user = user;
             const uidClean = (user.uid || '').replace(/[^a-zA-Z0-9]/g, '').toUpperCase().slice(0, 6).padEnd(6, '0');
             state.investorCode = `NJM-${uidClean}`;
 
-            let isAdminRole = !user.providerData?.some(p => p.providerId === 'google.com');
+            const hasGoogleProvider = Array.isArray(user.providerData) && user.providerData.some(p => p.providerId === 'google.com');
+            const hasPasswordProvider = Array.isArray(user.providerData) && user.providerData.some(p => p.providerId === 'password');
+            let isAdminRole = Boolean(forceAdmin || (hasPasswordProvider && !hasGoogleProvider));
 
             if (state.db) {
                 try {
-                    const adminDocRef = doc(state.db, 'artifacts', 'najmushshaghir-exchange', 'public', 'admins', user.uid);
+                    const adminDocRef = doc(state.db, 'artifacts', 'najmushshaghir-exchange', 'public', 'data', 'admins', user.uid);
                     const adminSnap = await getDoc(adminDocRef);
                     if (adminSnap.exists() && adminSnap.data()?.isAdmin === true) {
                         isAdminRole = true;
@@ -1476,7 +1487,7 @@
                 } catch (_) {}
 
                 try {
-                    const invDocRef = doc(state.db, 'artifacts', 'najmushshaghir-exchange', 'public', 'investors', user.uid);
+                    const invDocRef = doc(state.db, 'artifacts', 'najmushshaghir-exchange', 'public', 'data', 'investors', user.uid);
                     const invSnap = await getDoc(invDocRef);
                     if (invSnap.exists()) {
                         const d = invSnap.data();
@@ -1518,7 +1529,7 @@
         async function savePortfolioToCloud() {
             if (!state.db || !state.user) return;
             try {
-                const invDocRef = doc(state.db, 'artifacts', 'najmushshaghir-exchange', 'public', 'investors', state.user.uid);
+                const invDocRef = doc(state.db, 'artifacts', 'najmushshaghir-exchange', 'public', 'data', 'investors', state.user.uid);
                 await setDoc(invDocRef, {
                     uid: state.user.uid,
                     investorCode: state.investorCode,
@@ -1536,9 +1547,10 @@
         }
 
         async function pushMarketUpdate(payload) {
-            if (!state.db || !state.marketDocRef) return;
+            if (!state.db) return;
             try {
-                await setDoc(state.marketDocRef, {
+                const refDoc = state.marketDocRef || doc(state.db, 'artifacts', 'najmushshaghir-exchange', 'public', 'data', 'market_state', 'njms_live');
+                await setDoc(refDoc, {
                     ...payload,
                     updatedAt: Date.now()
                 }, { merge: true });
@@ -1550,7 +1562,7 @@
         async function recordLiveActivity(item) {
             if (!state.db) return;
             try {
-                const feedCol = collection(state.db, 'artifacts', 'najmushshaghir-exchange', 'public', 'live_feed', 'items');
+                const feedCol = collection(state.db, 'artifacts', 'najmushshaghir-exchange', 'public', 'data', 'live_feed');
                 await addDoc(feedCol, {
                     ...item,
                     createdAt: Date.now()
@@ -1563,7 +1575,7 @@
         function listenToLiveFeed() {
             if (!state.db) return;
             try {
-                const feedCol = collection(state.db, 'artifacts', 'najmushshaghir-exchange', 'public', 'live_feed', 'items');
+                const feedCol = collection(state.db, 'artifacts', 'najmushshaghir-exchange', 'public', 'data', 'live_feed');
                 onSnapshot(feedCol, (snap) => {
                     const list = [];
                     snap.forEach(docSnap => {
@@ -1667,7 +1679,7 @@
 
             try {
                 if (state.db) {
-                    const reqCol = collection(state.db, 'artifacts', 'najmushshaghir-exchange', 'public', 'wallet_requests', 'items');
+                    const reqCol = collection(state.db, 'artifacts', 'najmushshaghir-exchange', 'public', 'data', 'wallet_requests');
                     await addDoc(reqCol, {
                         type: reqType,
                         requesterUid: state.user.uid,
@@ -1712,7 +1724,7 @@
             }
             if (!state.db) return;
             try {
-                const invCol = collection(state.db, 'artifacts', 'najmushshaghir-exchange', 'public', 'investors');
+                const invCol = collection(state.db, 'artifacts', 'najmushshaghir-exchange', 'public', 'data', 'investors');
                 const snap = await getDocs(invCol);
                 let found = null;
                 snap.forEach(d => {
@@ -1748,7 +1760,7 @@
             }
 
             try {
-                const invCol = collection(state.db, 'artifacts', 'najmushshaghir-exchange', 'public', 'investors');
+                const invCol = collection(state.db, 'artifacts', 'najmushshaghir-exchange', 'public', 'data', 'investors');
                 const snap = await getDocs(invCol);
                 let recipientDoc = null;
                 snap.forEach(d => {
@@ -1773,7 +1785,7 @@
                     updatedAt: Date.now()
                 });
 
-                const reqCol = collection(state.db, 'artifacts', 'najmushshaghir-exchange', 'public', 'wallet_requests', 'items');
+                const reqCol = collection(state.db, 'artifacts', 'najmushshaghir-exchange', 'public', 'data', 'wallet_requests');
                 await addDoc(reqCol, {
                     type: 'TRANSFER',
                     requesterUid: state.user.uid,
@@ -1800,7 +1812,7 @@
             const box = document.getElementById('user-wallet-history');
             if (!box || !state.db || !state.user) return;
             try {
-                const reqCol = collection(state.db, 'artifacts', 'najmushshaghir-exchange', 'public', 'wallet_requests', 'items');
+                const reqCol = collection(state.db, 'artifacts', 'najmushshaghir-exchange', 'public', 'data', 'wallet_requests');
                 const snap = await getDocs(reqCol);
                 const items = [];
                 snap.forEach(d => {
@@ -1837,7 +1849,7 @@
         function listenToAdminRequests() {
             if (!state.db || !state.isAdmin) return;
             try {
-                const reqCol = collection(state.db, 'artifacts', 'najmushshaghir-exchange', 'public', 'wallet_requests', 'items');
+                const reqCol = collection(state.db, 'artifacts', 'najmushshaghir-exchange', 'public', 'data', 'wallet_requests');
                 onSnapshot(reqCol, (snap) => {
                     const all = [];
                     let pendingCount = 0;
@@ -1921,7 +1933,7 @@
         window.reviewWalletRequest = async function(reqId, decision) {
             if (!state.isAdmin || !state.db) return;
             try {
-                const reqRef = doc(state.db, 'artifacts', 'najmushshaghir-exchange', 'public', 'wallet_requests', 'items', reqId);
+                const reqRef = doc(state.db, 'artifacts', 'najmushshaghir-exchange', 'public', 'data', 'wallet_requests', reqId);
                 const reqSnap = await getDoc(reqRef);
                 if (!reqSnap.exists()) return;
                 const reqData = reqSnap.data();
@@ -1931,7 +1943,7 @@
                 const targetCode = (reqData.targetInvestorCode || '').trim().toUpperCase();
 
                 if (decision === 'APPROVED') {
-                    const invCol = collection(state.db, 'artifacts', 'najmushshaghir-exchange', 'public', 'investors');
+                    const invCol = collection(state.db, 'artifacts', 'najmushshaghir-exchange', 'public', 'data', 'investors');
                     const invSnap = await getDocs(invCol);
                     let targetDoc = null;
                     invSnap.forEach(d => {
