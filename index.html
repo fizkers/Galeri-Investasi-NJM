@@ -84,10 +84,11 @@
 </head>
 <body class="bg-emeraldDeep text-creamText font-sans antialiased selection:bg-goldAccent selection:text-emeraldDeep overflow-x-hidden">
 
+    <!-- Splash Screen -->
     <div id="splash-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-emeraldDeep hex-pattern px-6 text-center transition-opacity duration-700">
         <div class="max-w-xl w-full space-y-6 animate-slide-up">
             <div class="mx-auto w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-emeraldSurface border-2 border-goldAccent/60 p-2 flex items-center justify-center logo-glow">
-                <img src="favicon balai najmushshaghir terbaru.png" alt="Logo Najmushshaghir" class="w-full h-full object-contain rounded-full">
+                <img src="favicon balai najmushshaghir terbaru.png" alt="Logo Najmushshaghir" class="w-full h-full object-contain rounded-full" onerror="this.style.display='none'">
             </div>
 
             <div class="space-y-2">
@@ -111,6 +112,7 @@
         </div>
     </div>
 
+    <!-- Running Text Ticker -->
     <div class="bg-emeraldSurface border-b border-emeraldBorder py-1.5 overflow-hidden relative z-30">
         <div class="flex items-center">
             <span class="shrink-0 bg-goldAccent text-emeraldDeep font-mono font-bold text-[10px] px-2.5 py-0.5 ml-2 rounded uppercase tracking-wider z-10 shadow">
@@ -122,6 +124,7 @@
         </div>
     </div>
 
+    <!-- Main Header -->
     <header class="sticky top-0 z-30 bg-emeraldDeep/95 backdrop-blur-md border-b border-emeraldBorder">
         <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
             <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
@@ -161,6 +164,7 @@
         </div>
     </header>
 
+    <!-- Guest Banner -->
     <div id="guest-readonly-banner" class="bg-goldAccent/10 border-b border-goldAccent/30 px-4 py-2 text-center">
         <p class="text-xs text-goldLight font-medium">
             Mode Pratinjau Publik: Anda dapat memantau pergerakan grafik secara langsung.
@@ -169,12 +173,13 @@
         </p>
     </div>
 
+    <!-- Navigation Drawer -->
     <div id="drawer-backdrop" onclick="toggleDrawer(false)" class="fixed inset-0 z-40 bg-black/75 backdrop-blur-xs hidden transition-opacity"></div>
     <aside id="nav-drawer" class="fixed top-0 left-0 bottom-0 z-50 w-72 sm:w-80 bg-emeraldDeep border-r border-emeraldBorder transform -translate-x-full transition-transform duration-300 flex flex-col justify-between p-4 overflow-y-auto custom-scrollbar">
         <div class="space-y-5">
             <div class="flex items-center justify-between pb-3 border-b border-emeraldBorder">
                 <div class="flex items-center gap-2.5">
-                    <img src="favicon balai najmushshaghir terbaru.png" alt="Logo" class="w-9 h-9 rounded-full border border-goldAccent/50 object-contain">
+                    <img src="favicon balai najmushshaghir terbaru.png" alt="Logo" class="w-9 h-9 rounded-full border border-goldAccent/50 object-contain" onerror="this.style.display='none'">
                     <div>
                         <p class="font-serif font-bold text-base text-creamText leading-tight">NAJMUSHSHAGHIR</p>
                         <p class="text-[10px] font-mono text-goldAccent">Exchange & Pengembangan</p>
@@ -185,6 +190,7 @@
                 </button>
             </div>
 
+            <!-- Portfolio & Wallet Card inside Navigation Drawer -->
             <div class="bg-emeraldSurface p-3.5 rounded-xl border border-emeraldBorder space-y-2.5">
                 <div class="flex items-center justify-between pb-2 border-b border-emeraldBorder/70">
                     <span class="text-[11px] font-mono text-gray-400">ID INVESTOR</span>
@@ -283,13 +289,15 @@
         </div>
     </aside>
 
+    <!-- Main Dashboard -->
     <main class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5">
 
+        <!-- Asset Summary Banner -->
         <section class="bg-emeraldSurface border border-emeraldBorder rounded-2xl p-4 sm:p-5 shadow-lg">
             <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
                 <div class="flex items-start sm:items-center gap-3.5">
                     <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-emeraldDeep border border-goldAccent/50 p-1.5 flex items-center justify-center shrink-0">
-                        <img src="favicon balai najmushshaghir terbaru.png" alt="NJMS" class="w-full h-full object-contain rounded-xl">
+                        <img src="favicon balai najmushshaghir terbaru.png" alt="NJMS" class="w-full h-full object-contain rounded-xl" onerror="this.style.display='none'">
                     </div>
                     <div>
                         <div class="flex flex-wrap items-center gap-2">
@@ -324,8 +332,10 @@
             </div>
         </section>
 
+        <!-- Primary Grid -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
 
+            <!-- Left Column: Chart & Order Book -->
             <div class="lg:col-span-8 space-y-5">
                 <div class="bg-emeraldSurface border border-emeraldBorder rounded-2xl p-4 sm:p-5 shadow-lg">
                     <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-emeraldBorder">
@@ -356,6 +366,7 @@
                     </div>
                 </div>
 
+                <!-- Order Book -->
                 <div class="bg-emeraldSurface border border-emeraldBorder rounded-2xl p-4 sm:p-5 shadow-lg">
                     <div class="flex items-center justify-between pb-3 border-b border-emeraldBorder">
                         <h3 class="font-serif text-lg font-bold text-creamText">Antrean Pasar Waktu Nyata (Order Book)</h3>
@@ -380,6 +391,7 @@
                 </div>
             </div>
 
+            <!-- Right Column: Execution, Support Card, Indicators, Live Feed & About -->
             <div class="lg:col-span-4 space-y-5">
                 <div class="bg-emeraldSurface border border-emeraldBorder rounded-2xl p-4 sm:p-5 shadow-lg space-y-4">
                     <div class="flex items-center justify-between border-b border-emeraldBorder pb-3">
@@ -413,6 +425,7 @@
                     </div>
                 </div>
 
+                <!-- Separate Support Card -->
                 <div class="bg-emeraldSurface border border-emeraldBorder rounded-2xl p-4 sm:p-5 shadow-lg space-y-3.5">
                     <div class="flex items-start justify-between gap-2">
                         <div>
@@ -432,6 +445,7 @@
                     </button>
                 </div>
 
+                <!-- Market Indicators Card -->
                 <div class="bg-emeraldSurface border border-emeraldBorder rounded-2xl p-4 sm:p-5 shadow-lg space-y-3">
                     <div class="flex items-center justify-between border-b border-emeraldBorder pb-2.5">
                         <h3 class="font-serif text-lg font-bold text-creamText">Indikator Pasar</h3>
@@ -459,6 +473,7 @@
                     </div>
                 </div>
 
+                <!-- Live Feed History Card -->
                 <div class="bg-emeraldSurface border border-emeraldBorder rounded-2xl p-4 sm:p-5 shadow-lg space-y-3">
                     <div class="flex items-center justify-between border-b border-emeraldBorder pb-2.5">
                         <h3 class="font-serif text-lg font-bold text-creamText">Riwayat Transaksi & Dukungan</h3>
@@ -471,6 +486,7 @@
                     </div>
                 </div>
 
+                <!-- Entity Card -->
                 <div class="bg-emeraldSurface border border-emeraldBorder rounded-2xl p-4 sm:p-5 shadow-lg space-y-2.5">
                     <span class="text-[10px] font-mono uppercase tracking-widest text-goldAccent">Tentang Entitas</span>
                     <h4 class="font-serif text-lg font-bold text-creamText">Balai Pengajian Najmushshaghir</h4>
@@ -485,6 +501,7 @@
         </div>
     </main>
 
+    <!-- Footer -->
     <footer class="border-t border-emeraldBorder bg-emeraldSurface/80 mt-8">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 text-center">
             <p class="text-xs font-mono text-gray-300">
@@ -493,6 +510,7 @@
         </div>
     </footer>
 
+    <!-- Auth Modal -->
     <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
         <div class="bg-emeraldSurface border border-goldAccent/50 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl animate-slide-up">
             <div class="flex items-center justify-between pb-3 border-b border-emeraldBorder">
@@ -551,6 +569,7 @@
         </div>
     </div>
 
+    <!-- Trade Confirmation Modal -->
     <div id="trade-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
         <div class="bg-emeraldSurface border border-goldAccent/50 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl animate-slide-up">
             <div class="flex items-center justify-between pb-3 border-b border-emeraldBorder">
@@ -592,11 +611,12 @@
         </div>
     </div>
 
+    <!-- Profile Modal -->
     <div id="profile-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
         <div class="bg-emeraldSurface border border-goldAccent/50 rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl max-h-[90vh] overflow-y-auto custom-scrollbar animate-slide-up">
             <div class="flex items-center justify-between pb-3 border-b border-emeraldBorder">
                 <div class="flex items-center gap-3">
-                    <img src="favicon balai najmushshaghir terbaru.png" alt="Logo" class="w-10 h-10 rounded-full border border-goldAccent/60 object-contain">
+                    <img src="favicon balai najmushshaghir terbaru.png" alt="Logo" class="w-10 h-10 rounded-full border border-goldAccent/60 object-contain" onerror="this.style.display='none'">
                     <div>
                         <span class="text-[10px] font-mono uppercase tracking-widest text-goldAccent">Profil Lembaga</span>
                         <h3 class="font-serif text-xl font-bold text-creamText">Balai Pengajian Najmushshaghir</h3>
@@ -637,6 +657,7 @@
         </div>
     </div>
 
+    <!-- Allocation Modal -->
     <div id="allocation-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
         <div class="bg-emeraldSurface border border-goldAccent/50 rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl animate-slide-up">
             <div class="flex items-center justify-between pb-3 border-b border-emeraldBorder">
@@ -666,9 +687,10 @@
         </div>
     </div>
 
+    <!-- Certificate Modal -->
     <div id="certificate-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
         <div class="bg-emeraldDeep border-2 border-goldAccent rounded-2xl max-w-lg w-full p-6 shadow-2xl text-center space-y-4 animate-slide-up">
-            <img src="favicon balai najmushshaghir terbaru.png" alt="Logo" class="w-16 h-16 mx-auto rounded-full border border-goldAccent object-contain">
+            <img src="favicon balai najmushshaghir terbaru.png" alt="Logo" class="w-16 h-16 mx-auto rounded-full border border-goldAccent object-contain" onerror="this.style.display='none'">
             <div>
                 <p class="text-[10px] font-mono uppercase tracking-[0.25em] text-goldAccent">Sertifikat Kepemilikan Digital</p>
                 <h3 class="font-serif text-2xl font-bold text-creamText mt-1">Galeri Investasi Najmushshaghir</h3>
@@ -685,6 +707,7 @@
         </div>
     </div>
 
+    <!-- Calculator Modal -->
     <div id="calculator-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
         <div class="bg-emeraldSurface border border-goldAccent/50 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl animate-slide-up">
             <div class="flex items-center justify-between pb-3 border-b border-emeraldBorder">
@@ -711,6 +734,7 @@
         </div>
     </div>
 
+    <!-- Admin Ticker Modal -->
     <div id="admin-ticker-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
         <div class="bg-emeraldSurface border border-goldAccent/50 rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl animate-slide-up">
             <div class="flex items-center justify-between pb-3 border-b border-emeraldBorder">
@@ -735,6 +759,7 @@
         </div>
     </div>
 
+    <!-- Wallet Modal (Deposit, Withdraw, Transfer ID) -->
     <div id="wallet-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
         <div class="bg-emeraldSurface border border-goldAccent/50 rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl max-h-[90vh] overflow-y-auto custom-scrollbar animate-slide-up">
             <div class="flex items-center justify-between pb-3 border-b border-emeraldBorder">
@@ -834,6 +859,7 @@
         </div>
     </div>
 
+    <!-- Admin Requests Modal -->
     <div id="admin-requests-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
         <div class="bg-emeraldSurface border border-goldAccent/50 rounded-2xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl max-h-[90vh] flex flex-col animate-slide-up">
             <div class="flex items-center justify-between pb-3 border-b border-emeraldBorder shrink-0">
@@ -854,6 +880,7 @@
         </div>
     </div>
 
+    <!-- Toast Container -->
     <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-xs sm:max-w-sm w-full pointer-events-none px-3 sm:px-0"></div>
 
     <script type="module">
@@ -881,14 +908,14 @@
         }
 
         const TIMEFRAME_CONFIG = {
-            '1M':  { label: '1 Menit',  stepMs: 60 * 1000,                volMult: 1,    fmt: 'time' },
-            '3M':  { label: '3 Menit',  stepMs: 3 * 60 * 1000,            volMult: 2.5,  fmt: 'time' },
-            '5M':  { label: '5 Menit',  stepMs: 5 * 60 * 1000,            volMult: 4,    fmt: 'time' },
-            '15M': { label: '15 Menit', stepMs: 15 * 60 * 1000,           volMult: 10,   fmt: 'time' },
-            '1J':  { label: '1 Jam',    stepMs: 60 * 60 * 1000,           volMult: 35,   fmt: 'time' },
-            '1H':  { label: '1 Hari',   stepMs: 24 * 60 * 60 * 1000,      volMult: 240,  fmt: 'date' },
-            '1B':  { label: '1 Bulan',  stepMs: 30 * 24 * 60 * 60 * 1000, volMult: 1800, fmt: 'date' },
-            '1T':  { label: '1 Tahun',  stepMs: 365 * 24 * 60 * 60 * 1000,volMult: 9500, fmt: 'year' }
+            '1M':  { label: '1 Menit',  stepMs: 60 * 1000,                 volMult: 1,    fmt: 'time' },
+            '3M':  { label: '3 Menit',  stepMs: 3 * 60 * 1000,             volMult: 2.5,  fmt: 'time' },
+            '5M':  { label: '5 Menit',  stepMs: 5 * 60 * 1000,             volMult: 4,    fmt: 'time' },
+            '15M': { label: '15 Menit', stepMs: 15 * 60 * 1000,            volMult: 10,   fmt: 'time' },
+            '1J':  { label: '1 Jam',    stepMs: 60 * 60 * 1000,            volMult: 35,   fmt: 'time' },
+            '1H':  { label: '1 Hari',   stepMs: 24 * 60 * 60 * 1000,       volMult: 240,  fmt: 'date' },
+            '1B':  { label: '1 Bulan',  stepMs: 30 * 24 * 60 * 60 * 1000,  volMult: 1800, fmt: 'date' },
+            '1T':  { label: '1 Tahun',  stepMs: 365 * 24 * 60 * 60 * 1000, volMult: 9500, fmt: 'year' }
         };
 
         const state = {
@@ -912,655 +939,180 @@
             pendingSide: 'BUY',
             indicators: { ma: true, vol: true },
             history: [],
+            liveFeedItems: [],
             hoverIndex: -1,
             runningTexts: [...RUNNING_TEXT_ITEMS],
             db: null,
             auth: null,
             marketDocRef: null,
-            isCloudConnected: false
+            allRequests: [],
+            allInvestors: {},
+            walletTab: 'DEPOSIT',
+            recipientLookupTimer: null
         };
 
-        async function initApp() {
-            renderRunningText();
-            seedInitialHistory();
-            updateUI();
-            resizeCanvas();
-            startSplashScreen();
+        function generateInvestorId(uid) {
+            if (!uid) return 'NJM-000000';
+            let hash = 0;
+            for (let i = 0; i < uid.length; i++) {
+                hash = ((hash << 5) - hash) + uid.charCodeAt(i);
+                hash |= 0;
+            }
+            const code = Math.abs(hash).toString(36).toUpperCase().padStart(6, '0').slice(0, 6);
+            return `NJM-${code}`;
+        }
 
-            try {
-                const envCfg = _resolveEnvConfig();
-                const app = initializeApp(envCfg);
-                state.auth = getAuth(app);
-                state.db = getFirestore(app);
-                state.marketDocRef = doc(state.db, 'artifacts', 'najmushshaghir-exchange', 'public', 'market_state', 'njms_live');
-
-                await fetchDailyExchangeRates();
-                listenToSharedMarket();
-                listenToLiveFeed();
-
-                try {
-                    const redirectRes = await getRedirectResult(state.auth);
-                    if (redirectRes && redirectRes.user) {
-                        await handleAuthenticatedUser(redirectRes.user);
-                        showToast('Berhasil Masuk', `Selamat datang, ${redirectRes.user.displayName || redirectRes.user.email}.`, 'success');
-                    }
-                } catch (redirErr) {
-                    console.warn('Pemeriksaan redirect login:', redirErr);
-                }
-
-                onAuthStateChanged(state.auth, async (user) => {
-                    if (user) {
-                        state.user = user;
-                        await handleAuthenticatedUser(user);
-                    } else {
-                        state.user = null;
-                        state.isAdmin = false;
-                        state.investorCode = null;
-                        state.cashIDR = 0;
-                        state.shares = 0;
-                        updateAuthUI();
-                        updateUI();
-                    }
-                });
-
-                if (state.marketDocRef) {
-                    const req = await getDoc(state.marketDocRef);
-                    if (req.exists()) {
-                        const d = req.data();
-                        if (typeof d.supportClicks === 'number') state.supportClicks = d.supportClicks;
-                        if (typeof d.buyPressure === 'number') state.buyPressure = d.buyPressure;
-                        if (typeof d.sellPressure === 'number') state.sellPressure = d.sellPressure;
-                    }
-                }
-            } catch (err) {
-                console.warn('Sinkronisasi awal tertunda:', err);
+        function formatMoney(amountIDR, forceCurrency = null) {
+            const curr = forceCurrency || state.currency;
+            const rate = state.rates[curr] || 1;
+            const converted = amountIDR * rate;
+            if (curr === 'IDR') {
+                return 'Rp ' + Math.round(converted).toLocaleString('id-ID');
+            } else if (curr === 'USD') {
+                return '$' + converted.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 4 });
+            } else {
+                return '€' + converted.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 4 });
             }
         }
 
-        function listenToSharedMarket() {
-            if (!state.db || !state.marketDocRef) return;
+        function showToast(title, message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+            const toast = document.createElement('div');
+            const colors = {
+                success: 'border-emerald-500/70 bg-emeraldSurface/95 text-emerald-300',
+                error: 'border-rose-500/70 bg-emeraldSurface/95 text-rose-300',
+                gold: 'border-goldAccent/80 bg-emeraldSurface/95 text-goldLight',
+                info: 'border-emeraldBorder bg-emeraldSurface/95 text-creamText'
+            };
+            toast.className = `pointer-events-auto border rounded-xl p-3.5 shadow-2xl backdrop-blur-md animate-slide-up ${colors[type] || colors.info}`;
+            toast.innerHTML = `
+                <p class="font-mono font-bold text-xs">${title}</p>
+                <p class="text-[11px] text-gray-200 mt-0.5 leading-snug">${message}</p>
+            `;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3800);
+        }
+
+        async function fetchDailyExchangeRates() {
             try {
-                onSnapshot(state.marketDocRef, (snapshot) => {
-                    if (snapshot.exists()) {
-                        const data = snapshot.data();
-                        state.isCloudConnected = true;
-                        state.currentPriceIDR = Math.max(50, Math.round(data.currentPriceIDR || 150));
-                        state.highPriceIDR = Math.max(state.currentPriceIDR, Math.round(data.highPriceIDR || 150));
-                        state.lowPriceIDR = Math.min(state.currentPriceIDR, Math.round(data.lowPriceIDR || 150));
-                        state.supportClicks = data.supportClicks || 0;
-                        state.buyPressure = data.buyPressure || 0;
-                        state.sellPressure = data.sellPressure || 0;
-                        state.lastTickAt = data.lastTickAt || 0;
-
-                        if (Array.isArray(data.runningTexts) && data.runningTexts.length > 0) {
-                            state.runningTexts = data.runningTexts;
-                            renderRunningText();
-                        }
-
-                        if (Array.isArray(data.sharedSeries) && data.sharedSeries.length >= 2) {
-                            state.history = data.sharedSeries.map((pt, idx, arr) => {
-                                const isLast = idx === arr.length - 1;
-                                return {
-                                    time: new Date(pt.t || Date.now()),
-                                    price: isLast ? state.currentPriceIDR : Math.max(50, Math.round(pt.p || state.currentPriceIDR)),
-                                    volume: Math.max(1, Math.round(pt.v || 10))
-                                };
-                            });
-                        } else if (state.history.length > 0) {
-                            state.history[state.history.length - 1].price = state.currentPriceIDR;
-                        }
-
-                        updateUI();
-                        drawChart();
+                const res = await fetch('https://open.er-api.com/v6/latest/IDR');
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data && data.rates && data.rates.USD && data.rates.EUR) {
+                        state.rates.USD = data.rates.USD;
+                        state.rates.EUR = data.rates.EUR;
                     }
-                }, (error) => {
-                    console.warn('Menunggu sinkronisasi data publik:', error);
-                });
-            } catch (e) {
-                console.warn('Inisialisasi layanan tertunda:', e);
-            }
+                }
+            } catch (_) {}
+        }
+
+        function renderRunningText() {
+            const track = document.getElementById('running-text-track');
+            if (!track) return;
+            const combined = state.runningTexts.join('   •   ');
+            track.innerHTML = `<span>${combined}   •   </span><span>${combined}   •   </span>`;
         }
 
         function seedInitialHistory() {
-            const cfg = TIMEFRAME_CONFIG[state.timeframe];
+            const cfg = TIMEFRAME_CONFIG[state.timeframe] || TIMEFRAME_CONFIG['1M'];
             const now = Date.now();
-            const points = 55;
-            state.history = [];
+            const points = 42;
+            const arr = [];
             let p = state.currentPriceIDR;
-            let momentum = (Math.random() - 0.5) * 3.5;
-
-            for (let i = points; i >= 0; i--) {
+            for (let i = points - 1; i >= 0; i--) {
                 const t = new Date(now - i * cfg.stepMs);
-                if (i === 0) {
-                    p = state.currentPriceIDR;
-                } else {
-                    const shock = (Math.random() - 0.5) * 6.5;
-                    momentum = momentum * 0.62 + shock;
-                    const swing = Math.round(momentum + (Math.random() < 0.14 ? (Math.random() - 0.45) * 9 : 0));
-                    p = Math.max(50, p + swing);
-                }
-                state.history.push({
+                const wave = Math.sin(i * 0.45) * 2 + (Math.random() - 0.48) * 3;
+                const ptPrice = i === 0 ? state.currentPriceIDR : Math.max(50, Math.round(p + wave));
+                arr.push({
                     time: t,
-                    price: p,
-                    volume: Math.max(5, Math.floor((Math.random() * 42 + 8) * cfg.volMult))
+                    price: ptPrice,
+                    volume: Math.max(2, Math.round((8 + Math.random() * 18) * Math.sqrt(cfg.volMult)))
                 });
             }
+            state.history = arr;
         }
 
-        function serializeSharedSeries() {
-            return state.history.slice(-75).map(pt => ({
-                t: pt.time instanceof Date ? pt.time.getTime() : Number(pt.time || Date.now()),
-                p: Math.max(50, Math.round(pt.price)),
-                v: Math.max(1, Math.round(pt.volume))
+        function buildSharedSeriesFromHistory() {
+            return state.history.slice(-45).map(item => ({
+                t: item.time instanceof Date ? item.time.getTime() : Date.now(),
+                p: Math.round(item.price),
+                v: Math.round(item.volume || 10)
             }));
         }
 
-        function tickMarket() {
-            const cfg = TIMEFRAME_CONFIG[state.timeframe];
-            const netPressure = state.buyPressure - state.sellPressure;
-            const bias = Math.max(-0.38, Math.min(0.45, netPressure * 0.06));
-            const impulseSpike = Math.random() < 0.16 ? (Math.random() - (0.45 - bias)) * 2.2 : 1;
-            const randomFactor = (Math.random() - (0.5 - bias)) * impulseSpike;
-            const baseStep = Math.max(3, Math.round(state.currentPriceIDR * 0.022 * Math.sqrt(cfg.volMult)));
-            let delta = Math.round(randomFactor * baseStep);
-            if (delta === 0 && Math.random() < 0.72) {
-                delta = (Math.random() < (0.5 + bias) ? 1 : -1) * Math.max(1, Math.round(baseStep * 0.45));
-            }
-
-            const minFloor = Math.max(50, state.basePriceIDR + state.supportClicks - 45);
-            const nextPrice = Math.max(minFloor, state.currentPriceIDR + delta);
-
-            state.currentPriceIDR = nextPrice;
-            if (state.currentPriceIDR > state.highPriceIDR) state.highPriceIDR = state.currentPriceIDR;
-            if (state.currentPriceIDR < state.lowPriceIDR) state.lowPriceIDR = state.currentPriceIDR;
-
-            state.buyPressure = Math.max(0, state.buyPressure * 0.9);
-            state.sellPressure = Math.max(0, state.sellPressure * 0.9);
-
-            const volSpike = Math.abs(delta) >= Math.max(3, Math.round(baseStep * 0.8)) ? 1.85 : 1;
-            state.history.push({
-                time: new Date(),
-                price: state.currentPriceIDR,
-                volume: Math.max(4, Math.floor((Math.random() * 44 + 8) * cfg.volMult * volSpike))
-            });
-
-            if (state.history.length > 75) {
-                state.history.shift();
-            }
-
-            updateUI();
-            drawChart();
-
-            if (state.user && state.marketDocRef && (!state.lastTickAt || Date.now() - state.lastTickAt >= 4500)) {
-                state.lastTickAt = Date.now();
-                pushMarketUpdate({
+        async function pushMarketUpdate(extraFields = {}) {
+            if (!state.marketDocRef) return;
+            try {
+                await setDoc(state.marketDocRef, {
                     currentPriceIDR: state.currentPriceIDR,
-                    highPriceIDR: state.highPriceIDR,
-                    lowPriceIDR: state.lowPriceIDR,
+                    highPriceIDR: Math.max(state.highPriceIDR, state.currentPriceIDR),
+                    lowPriceIDR: Math.min(state.lowPriceIDR, state.currentPriceIDR),
+                    supportClicks: state.supportClicks,
                     buyPressure: state.buyPressure,
                     sellPressure: state.sellPressure,
-                    lastTickAt: state.lastTickAt,
-                    sharedSeries: serializeSharedSeries()
-                });
-            }
-        }
-
-        window.setCurrency = function(curr) {
-            state.currency = curr;
-            ['IDR', 'USD', 'EUR'].forEach(c => {
-                const btn = document.getElementById('curr-' + c);
-                if (!btn) return;
-                if (c === curr) {
-                    btn.className = 'px-2 sm:px-2.5 py-1 rounded-lg bg-goldAccent text-emeraldDeep font-bold transition';
-                } else {
-                    btn.className = 'px-2 sm:px-2.5 py-1 rounded-lg text-gray-400 hover:text-creamText transition';
-                }
-            });
-            updateUI();
-            drawChart();
-        };
-
-        window.setTimeframe = function(tf) {
-            if (!TIMEFRAME_CONFIG[tf]) return;
-            state.timeframe = tf;
-            document.querySelectorAll('.tf-btn').forEach(btn => {
-                if (btn.dataset.tf === tf) {
-                    btn.className = 'tf-btn px-2 py-1 rounded-lg bg-goldAccent text-emeraldDeep font-bold transition';
-                } else {
-                    btn.className = 'tf-btn px-2 py-1 rounded-lg text-gray-400 hover:text-creamText transition';
-                }
-            });
-            if (state.history.length < 2) {
-                seedInitialHistory();
-            }
-            updateUI();
-            drawChart();
-        };
-
-        window.toggleIndicator = function(key) {
-            state.indicators[key] = !state.indicators[key];
-            const maBtn = document.getElementById('ind-ma-btn');
-            const volBtn = document.getElementById('ind-vol-btn');
-            if (maBtn) {
-                maBtn.className = state.indicators.ma
-                    ? 'px-2.5 py-1 rounded-lg bg-goldAccent/20 text-goldLight border border-goldAccent/50 transition'
-                    : 'px-2.5 py-1 rounded-lg bg-emeraldDeep text-gray-500 border border-emeraldBorder transition';
-            }
-            if (volBtn) {
-                volBtn.className = state.indicators.vol
-                    ? 'px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 transition'
-                    : 'px-2.5 py-1 rounded-lg bg-emeraldDeep text-gray-500 border border-emeraldBorder transition';
-            }
-            drawChart();
-        };
-
-        window.adjustLot = function(delta) {
-            const input = document.getElementById('order-lot');
-            if (!input) return;
-            const nextVal = Math.max(1, (parseInt(input.value, 10) || 1) + delta);
-            input.value = nextVal;
-            updateOrderEstimate();
-        };
-
-        window.updateOrderEstimate = function() {
-            const input = document.getElementById('order-lot');
-            const estEl = document.getElementById('order-estimate');
-            if (!input || !estEl) return;
-            const lots = Math.max(1, parseInt(input.value, 10) || 1);
-            const totalIDR = lots * 100 * state.currentPriceIDR;
-            estEl.textContent = formatMoney(totalIDR);
-        };
-
-        window.openTradeModal = function(side) {
-            if (!requireLogin()) return;
-            const lots = Math.max(1, parseInt(document.getElementById('order-lot')?.value, 10) || 1);
-            const shares = lots * 100;
-            const totalIDR = shares * state.currentPriceIDR;
-            state.pendingSide = side;
-
-            const isBuy = side === 'BUY';
-            const titleEl = document.getElementById('trade-modal-title');
-            const typeEl = document.getElementById('modal-order-type');
-            const lotEl = document.getElementById('modal-order-lot');
-            const priceEl = document.getElementById('modal-order-price');
-            const totalEl = document.getElementById('modal-order-total');
-
-            if (titleEl) titleEl.textContent = isBuy ? 'Konfirmasi Pembelian Saham NJMS' : 'Konfirmasi Penjualan Saham NJMS';
-            if (typeEl) {
-                typeEl.textContent = isBuy ? 'BELI (BUY)' : 'JUAL (SELL)';
-                typeEl.className = isBuy ? 'font-mono font-bold text-emerald-400' : 'font-mono font-bold text-rose-400';
-            }
-            if (lotEl) lotEl.textContent = `${lots} Lot (${shares} Lembar)`;
-            if (priceEl) priceEl.textContent = formatMoney(state.currentPriceIDR);
-            if (totalEl) totalEl.textContent = formatMoney(totalIDR);
-
-            openModal('trade-modal');
-        };
-
-        window.executeTrade = async function() {
-            if (!requireLogin()) return;
-            const lots = Math.max(1, parseInt(document.getElementById('order-lot')?.value, 10) || 1);
-            const shares = lots * 100;
-            const totalIDR = shares * state.currentPriceIDR;
-            const isBuy = state.pendingSide === 'BUY';
-
-            if (isBuy) {
-                if (state.cashIDR < totalIDR) {
-                    showToast('Saldo Tidak Mencukupi', 'Silakan ajukan Deposit atau Transfer saldo terlebih dahulu.', 'error');
-                    return;
-                }
-                state.cashIDR -= totalIDR;
-                state.shares += shares;
-                state.buyPressure += Math.min(8, lots * 0.8 + 1.2);
-                const stepImpact = Math.max(1, Math.min(8, Math.round(lots * 0.7) + (Math.random() < 0.65 ? 1 : 0)));
-                state.currentPriceIDR += stepImpact;
-            } else {
-                if (state.shares < shares) {
-                    showToast('Kepemilikan Tidak Cukup', `Anda hanya memiliki ${state.shares} lembar saham NJMS.`, 'error');
-                    return;
-                }
-                state.shares -= shares;
-                state.cashIDR += totalIDR;
-                state.sellPressure += Math.min(8, lots * 0.8 + 1.2);
-                const stepImpact = Math.max(1, Math.min(6, Math.round(lots * 0.5) + (Math.random() < 0.5 ? 1 : 0)));
-                const minFloor = Math.max(50, state.basePriceIDR + state.supportClicks - 45);
-                state.currentPriceIDR = Math.max(minFloor, state.currentPriceIDR - stepImpact);
-            }
-
-            if (state.currentPriceIDR > state.highPriceIDR) state.highPriceIDR = state.currentPriceIDR;
-            if (state.currentPriceIDR < state.lowPriceIDR) state.lowPriceIDR = state.currentPriceIDR;
-
-            state.history.push({
-                time: new Date(),
-                price: state.currentPriceIDR,
-                volume: Math.max(15, lots * 35)
-            });
-            if (state.history.length > 75) state.history.shift();
-
-            await recordLiveActivity({
-                type: isBuy ? 'BUY' : 'SELL',
-                actor: state.user.displayName || state.user.email || 'Investor',
-                investorCode: state.investorCode,
-                detail: `${isBuy ? 'Membeli' : 'Menjual'} ${lots} Lot (${shares} Lembar) NJMS`,
-                amountIDR: totalIDR
-            });
-
-            showToast(
-                isBuy ? 'Pembelian Berhasil' : 'Penjualan Berhasil',
-                `${isBuy ? 'Beli' : 'Jual'} ${lots} Lot NJMS senilai ${formatMoney(totalIDR)}.`,
-                'success'
-            );
-
-            closeModal('trade-modal');
-            updateUI();
-            drawChart();
-
-            await savePortfolioToCloud();
-            await pushMarketUpdate({
-                currentPriceIDR: state.currentPriceIDR,
-                highPriceIDR: state.highPriceIDR,
-                lowPriceIDR: state.lowPriceIDR,
-                buyPressure: state.buyPressure,
-                sellPressure: state.sellPressure,
-                lastTickAt: Date.now(),
-                sharedSeries: serializeSharedSeries()
-            });
-        };
-
-        window.triggerSupportBoost = async function() {
-            if (!requireLogin()) return;
-            state.supportClicks += 1;
-            state.currentPriceIDR += 1;
-            if (state.currentPriceIDR > state.highPriceIDR) {
-                state.highPriceIDR = state.currentPriceIDR;
-            }
-            state.history.push({
-                time: new Date(),
-                price: state.currentPriceIDR,
-                volume: 25
-            });
-            updateUI();
-            drawChart();
-            showToast('Dukungan Diterima (+Rp 1)', `Terima kasih! Nilai dasar saham NJMS kini ${formatMoney(state.currentPriceIDR)}.`, 'gold');
-
-            await recordLiveActivity({
-                type: 'SUPPORT',
-                actor: state.user.displayName || state.user.email || 'Investor',
-                investorCode: state.investorCode,
-                detail: 'Apresiasi & Dukungan Balai (+Rp 1 / klik)',
-                amountIDR: 1
-            });
-
-            await pushMarketUpdate({
-                currentPriceIDR: state.currentPriceIDR,
-                highPriceIDR: state.highPriceIDR,
-                supportClicks: state.supportClicks,
-                lastTickAt: Date.now(),
-                sharedSeries: serializeSharedSeries()
-            });
-        };
-
-        window.calculateProjection = function() {
-            const lots = Math.max(1, parseInt(document.getElementById('calc-lot')?.value, 10) || 1);
-            const targetPrice = Math.max(1, parseFloat(document.getElementById('calc-target')?.value) || state.currentPriceIDR);
-            const shares = lots * 100;
-            const initialIDR = shares * state.currentPriceIDR;
-            const projectedIDR = shares * targetPrice;
-            const gainPct = initialIDR > 0 ? (((projectedIDR - initialIDR) / initialIDR) * 100) : 0;
-
-            const initEl = document.getElementById('calc-initial');
-            const projEl = document.getElementById('calc-projected');
-            const gainEl = document.getElementById('calc-gain');
-
-            if (initEl) initEl.textContent = formatMoney(initialIDR);
-            if (projEl) projEl.textContent = formatMoney(projectedIDR);
-            if (gainEl) {
-                const sign = gainPct >= 0 ? '+' : '';
-                gainEl.textContent = `${sign}${gainPct.toFixed(2)}%`;
-                gainEl.className = gainPct >= 0 ? 'text-emerald-400 font-bold' : 'text-rose-400 font-bold';
-            }
-        };
-
-        window.saveRunningTextAdmin = async function() {
-            if (!state.user || !state.isAdmin) {
-                showToast('Akses Ditolak', 'Hanya Administrator yang dapat mengubah Running Text.', 'error');
-                return;
-            }
-            const rawText = document.getElementById('admin-ticker-input')?.value || '';
-            const items = rawText.split('\n').map(s => s.trim()).filter(Boolean);
-            if (items.length === 0) {
-                showToast('Input Kosong', 'Masukkan minimal satu baris informasi Running Text.', 'error');
-                return;
-            }
-            state.runningTexts = items;
-            renderRunningText();
-            await pushMarketUpdate({ runningTexts: state.runningTexts });
-            closeModal('admin-ticker-modal');
-            showToast('Running Text Diperbarui', 'Pengumuman berjalan telah disinkronkan ke seluruh perangkat.', 'success');
-        };
-
-        window.toggleAdminPassword = function() {
-            const inp = document.getElementById('admin-password');
-            const openIcon = document.getElementById('eye-icon-open');
-            const closedIcon = document.getElementById('eye-icon-closed');
-            if (!inp) return;
-            if (inp.type === 'password') {
-                inp.type = 'text';
-                if (openIcon) openIcon.classList.add('hidden');
-                if (closedIcon) closedIcon.classList.remove('hidden');
-            } else {
-                inp.type = 'password';
-                if (openIcon) openIcon.classList.remove('hidden');
-                if (closedIcon) closedIcon.classList.add('hidden');
-            }
-        };
-
-        window.switchAuthTab = function(tab) {
-            const tabInv = document.getElementById('tab-investor');
-            const tabAdm = document.getElementById('tab-admin');
-            const panInv = document.getElementById('panel-investor');
-            const panAdm = document.getElementById('panel-admin');
-            if (tab === 'admin') {
-                if (tabAdm) tabAdm.className = 'flex-1 py-2 text-xs font-mono font-bold rounded-lg bg-goldAccent text-emeraldDeep transition';
-                if (tabInv) tabInv.className = 'flex-1 py-2 text-xs font-mono font-bold rounded-lg text-gray-400 hover:text-creamText transition';
-                if (panAdm) panAdm.classList.remove('hidden');
-                if (panInv) panInv.classList.add('hidden');
-            } else {
-                if (tabInv) tabInv.className = 'flex-1 py-2 text-xs font-mono font-bold rounded-lg bg-goldAccent text-emeraldDeep transition';
-                if (tabAdm) tabAdm.className = 'flex-1 py-2 text-xs font-mono font-bold rounded-lg text-gray-400 hover:text-creamText transition';
-                if (panInv) panInv.classList.remove('hidden');
-                if (panAdm) panAdm.classList.add('hidden');
-            }
-        };
-
-        window.loginWithGoogle = async function() {
-            if (!state.auth) {
-                showToast('Layanan Belum Siap', 'Silakan muat ulang halaman dan coba kembali.', 'error');
-                return;
-            }
-            const provider = new GoogleAuthProvider();
-            provider.setCustomParameters({ prompt: 'select_account' });
-            try {
-                const result = await signInWithPopup(state.auth, provider);
-                if (result && result.user) {
-                    await handleAuthenticatedUser(result.user);
-                }
-                closeModal('auth-modal');
-                showToast('Berhasil Masuk', 'Akun investor Anda telah terhubung.', 'success');
-            } catch (err) {
-                const code = err?.code || '';
-                if (code === 'auth/popup-blocked' || code === 'auth/cancelled-popup-request' || code === 'auth/operation-not-supported-in-this-environment') {
-                    try {
-                        await signInWithRedirect(state.auth, provider);
-                        return;
-                    } catch (redirErr) {
-                        showToast('Gagal Masuk Google', redirErr?.message || 'Tidak dapat mengalihkan halaman masuk.', 'error');
-                        return;
-                    }
-                }
-                if (code === 'auth/unauthorized-domain') {
-                    showToast('Domain Belum Terdaftar', 'Tambahkan domain website Anda di Firebase Console > Authentication > Settings > Authorized domains.', 'error');
-                    return;
-                }
-                if (code === 'auth/popup-closed-by-user') {
-                    showToast('Login Dibatalkan', 'Jendela masuk Google ditutup sebelum selesai.', 'info');
-                    return;
-                }
-                showToast('Gagal Masuk Google', err?.message || 'Terjadi kesalahan saat masuk dengan Google.', 'error');
-            }
-        };
-
-        window.loginAdmin = async function(event) {
-            if (event) event.preventDefault();
-            if (!state.auth) {
-                showToast('Layanan Belum Siap', 'Silakan muat ulang halaman dan coba kembali.', 'error');
-                return;
-            }
-            const email = (document.getElementById('admin-email')?.value || '').trim();
-            const password = document.getElementById('admin-password')?.value || '';
-            if (!email || !password) {
-                showToast('Data Belum Lengkap', 'Masukkan email dan kata sandi administrator.', 'error');
-                return;
-            }
-            try {
-                const cred = await signInWithEmailAndPassword(state.auth, email, password);
-                await handleAuthenticatedUser(cred.user, true);
-                closeModal('auth-modal');
-                showToast('Login Admin Berhasil', `Selamat datang, ${cred.user.email}.`, 'success');
-            } catch (err) {
-                let msg = err?.message || 'Periksa email dan kata sandi Anda.';
-                if (err?.code === 'auth/invalid-credential' || err?.code === 'auth/user-not-found' || err?.code === 'auth/wrong-password' || err?.code === 'auth/invalid-email') {
-                    msg = 'Email atau kata sandi administrator tidak sesuai.';
-                } else if (err?.code === 'auth/operation-not-allowed') {
-                    msg = 'Metode login Email/Password belum diaktifkan di Firebase Console > Authentication > Sign-in method.';
-                } else if (err?.code === 'auth/unauthorized-domain') {
-                    msg = 'Domain belum terdaftar di Firebase Console > Authentication > Settings > Authorized domains.';
-                }
-                showToast('Otentikasi Admin Gagal', msg, 'error');
-            }
-        };
-
-        window.logoutAccount = async function() {
-            try {
-                if (state.auth && state.user) {
-                    await signOut(state.auth);
-                }
-                state.user = null;
-                state.isAdmin = false;
-                state.investorCode = null;
-                state.cashIDR = 0;
-                state.shares = 0;
-                updateAuthUI();
-                updateUI();
-                showToast('Keluar Berhasil', 'Anda telah keluar dari sesi akun.', 'info');
-            } catch (err) {
-                showToast('Gagal Keluar', err?.message || 'Terjadi kesalahan saat keluar.', 'error');
-            }
-        };
-
-        async function handleAuthenticatedUser(user, forceAdmin = false) {
-            if (!user) return;
-            state.user = user;
-            const uidClean = (user.uid || '').replace(/[^a-zA-Z0-9]/g, '').toUpperCase().slice(0, 6).padEnd(6, '0');
-            state.investorCode = `NJM-${uidClean}`;
-
-            const hasGoogleProvider = Array.isArray(user.providerData) && user.providerData.some(p => p.providerId === 'google.com');
-            const hasPasswordProvider = Array.isArray(user.providerData) && user.providerData.some(p => p.providerId === 'password');
-            let isAdminRole = Boolean(forceAdmin || (hasPasswordProvider && !hasGoogleProvider));
-
-            if (state.db) {
-                try {
-                    const adminDocRef = doc(state.db, 'artifacts', 'najmushshaghir-exchange', 'public', 'data', 'admins', user.uid);
-                    const adminSnap = await getDoc(adminDocRef);
-                    if (adminSnap.exists() && adminSnap.data()?.isAdmin === true) {
-                        isAdminRole = true;
-                    }
-                } catch (_) {}
-
-                try {
-                    const invDocRef = doc(state.db, 'artifacts', 'najmushshaghir-exchange', 'public', 'data', 'investors', user.uid);
-                    const invSnap = await getDoc(invDocRef);
-                    if (invSnap.exists()) {
-                        const d = invSnap.data();
-                        state.investorCode = d.investorCode || state.investorCode;
-                        state.cashIDR = Math.max(0, Number(d.cashIDR || 0));
-                        state.shares = Math.max(0, Number(d.shares || 0));
-                        state.avgCostIDR = Math.max(0, Number(d.avgCostIDR || 0));
-                        if (d.isAdmin === true) isAdminRole = true;
-                    } else {
-                        state.cashIDR = 0;
-                        state.shares = 0;
-                        state.avgCostIDR = 0;
-                        await setDoc(invDocRef, {
-                            uid: user.uid,
-                            investorCode: state.investorCode,
-                            displayName: user.displayName || user.email || 'Investor NJMS',
-                            email: user.email || '',
-                            cashIDR: 0,
-                            shares: 0,
-                            avgCostIDR: 0,
-                            isAdmin: isAdminRole,
-                            updatedAt: Date.now()
-                        }, { merge: true });
-                    }
-                } catch (err) {
-                    console.warn('Sinkronisasi profil akun:', err);
-                }
-            }
-
-            state.isAdmin = isAdminRole;
-            updateAuthUI();
-            updateUI();
-            loadUserWalletHistory();
-            if (state.isAdmin) {
-                listenToAdminRequests();
-            }
-        }
-
-        async function savePortfolioToCloud() {
-            if (!state.db || !state.user) return;
-            try {
-                const invDocRef = doc(state.db, 'artifacts', 'najmushshaghir-exchange', 'public', 'data', 'investors', state.user.uid);
-                await setDoc(invDocRef, {
-                    uid: state.user.uid,
-                    investorCode: state.investorCode,
-                    displayName: state.user.displayName || state.user.email || 'Investor NJMS',
-                    email: state.user.email || '',
-                    cashIDR: Math.max(0, Math.round(state.cashIDR)),
-                    shares: Math.max(0, Math.round(state.shares)),
-                    avgCostIDR: Math.max(0, Number(state.avgCostIDR || 0)),
-                    isAdmin: state.isAdmin,
-                    updatedAt: Date.now()
+                    sharedSeries: buildSharedSeriesFromHistory(),
+                    runningTexts: state.runningTexts,
+                    updatedAt: Date.now(),
+                    ...extraFields
                 }, { merge: true });
             } catch (err) {
-                console.warn('Gagal menyimpan portofolio:', err);
-            }
-        }
-
-        async function pushMarketUpdate(payload) {
-            if (!state.db) return;
-            try {
-                const refDoc = state.marketDocRef || doc(state.db, 'artifacts', 'najmushshaghir-exchange', 'public', 'data', 'market_state', 'njms_live');
-                await setDoc(refDoc, {
-                    ...payload,
-                    updatedAt: Date.now()
-                }, { merge: true });
-            } catch (err) {
-                console.warn('Sinkronisasi data pasar tertunda:', err);
+                console.warn('Sinkronisasi pasar tertunda:', err);
             }
         }
 
         async function recordLiveActivity(item) {
+            const entry = {
+                ...item,
+                createdAt: Date.now()
+            };
+            state.liveFeedItems = [entry, ...state.liveFeedItems].slice(0, 25);
+            renderLiveFeed(state.liveFeedItems);
+
             if (!state.db) return;
             try {
                 const feedCol = collection(state.db, 'artifacts', 'najmushshaghir-exchange', 'public', 'data', 'live_feed');
-                await addDoc(feedCol, {
-                    ...item,
-                    createdAt: Date.now()
-                });
+                await addDoc(feedCol, entry);
             } catch (err) {
                 console.warn('Pencatatan riwayat tertunda:', err);
             }
+        }
+
+        function renderLiveFeed(items) {
+            const container = document.getElementById('live-activity-feed');
+            if (!container) return;
+            if (!items || items.length === 0) {
+                container.innerHTML = `<p class="text-gray-500 text-center py-4">Belum ada riwayat transaksi atau dukungan.</p>`;
+                return;
+            }
+            container.innerHTML = items.map(item => {
+                const timeStr = new Date(item.createdAt || Date.now()).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+                let badgeClass = 'text-goldLight bg-goldAccent/15 border-goldAccent/40';
+                let label = 'DUKUNG';
+                if (item.type === 'BUY') {
+                    badgeClass = 'text-emerald-400 bg-emerald-500/15 border-emerald-500/40';
+                    label = 'BELI';
+                } else if (item.type === 'SELL') {
+                    badgeClass = 'text-rose-400 bg-rose-500/15 border-rose-500/40';
+                    label = 'JUAL';
+                }
+                return `
+                    <div class="flex items-center justify-between gap-2 bg-emeraldDeep/70 px-2.5 py-2 rounded-lg border border-emeraldBorder/60">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-1.5">
+                                <span class="px-1.5 py-0.2 rounded border text-[9px] font-bold ${badgeClass}">${label}</span>
+                                <span class="text-creamText font-semibold truncate">${item.actor || 'Investor'}</span>
+                            </div>
+                            <p class="text-[10px] text-gray-400 truncate mt-0.5">${item.detail || ''}</p>
+                        </div>
+                        <span class="text-[10px] text-gray-500 shrink-0">${timeStr}</span>
+                    </div>
+                `;
+            }).join('');
         }
 
         function listenToLiveFeed() {
@@ -1573,475 +1125,178 @@
                         list.push({ id: docSnap.id, ...docSnap.data() });
                     });
                     list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-                    renderLiveFeed(list.slice(0, 25));
+                    state.liveFeedItems = list.slice(0, 25);
+                    renderLiveFeed(state.liveFeedItems);
                 }, (err) => {
                     console.warn('Pemantauan riwayat aktivitas:', err);
                 });
             } catch (_) {}
         }
 
-        function renderLiveFeed(items) {
-            const container = document.getElementById('live-activity-feed');
-            if (!container) return;
-            if (!items || items.length === 0) {
-                container.innerHTML = '<p class="text-gray-500 text-center py-4">Belum ada transaksi atau dukungan tercatat.</p>';
-                return;
-            }
-            container.innerHTML = items.map(it => {
-                const isBuy = it.type === 'BUY';
-                const isSell = it.type === 'SELL';
-                const badgeClass = isBuy
-                    ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30'
-                    : isSell
-                        ? 'bg-rose-500/15 text-rose-400 border-rose-500/30'
-                        : 'bg-goldAccent/15 text-goldLight border-goldAccent/40';
-                const label = isBuy ? 'BELI' : isSell ? 'JUAL' : 'DUKUNG';
-                const timeStr = it.createdAt
-                    ? new Date(it.createdAt).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' })
-                    : '--:--:--';
-                return `
-                    <div class="bg-emeraldDeep/80 border border-emeraldBorder/70 rounded-xl p-2.5 flex items-center justify-between gap-2">
-                        <div class="min-w-0">
-                            <div class="flex items-center gap-1.5">
-                                <span class="px-1.5 py-0.5 rounded text-[9px] font-bold border ${badgeClass}">${label}</span>
-                                <span class="text-creamText font-semibold truncate">${escapeHtml(it.actor || 'Investor')}</span>
-                                <span class="text-gray-500 text-[10px]">${escapeHtml(it.investorCode || '')}</span>
-                            </div>
-                            <p class="text-gray-400 text-[10px] truncate mt-0.5">${escapeHtml(it.detail || '')}</p>
-                        </div>
-                        <div class="text-right shrink-0">
-                            <span class="block text-goldLight font-bold">${formatMoney(Number(it.amountIDR || 0))}</span>
-                            <span class="text-[9px] text-gray-500">${timeStr}</span>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        window.openWalletModal = function(tab = 'DEPOSIT') {
-            if (!requireLogin()) return;
-            const uidEl = document.getElementById('wallet-modal-uid');
-            const balEl = document.getElementById('wallet-modal-balance');
-            const depId = document.getElementById('deposit-account-id');
-            const wdId = document.getElementById('withdraw-account-id');
-            if (uidEl) uidEl.textContent = state.investorCode || '-';
-            if (balEl) balEl.textContent = formatMoney(state.cashIDR);
-            if (depId && !depId.value) depId.value = state.investorCode || '';
-            if (wdId && !wdId.value) wdId.value = state.investorCode || '';
-            switchWalletTab(tab);
-            loadUserWalletHistory();
-            openModal('wallet-modal');
-        };
-
-        window.switchWalletTab = function(tab) {
-            const tabs = ['DEPOSIT', 'WITHDRAW', 'TRANSFER'];
-            tabs.forEach(t => {
-                const btn = document.getElementById('tab-wallet-' + t.toLowerCase());
-                if (btn) {
-                    btn.className = (t === tab)
-                        ? 'py-2 text-[11px] font-mono font-bold rounded-lg bg-goldAccent text-emeraldDeep transition'
-                        : 'py-2 text-[11px] font-mono font-bold rounded-lg text-gray-400 hover:text-creamText transition';
-                }
-            });
-            const fDep = document.getElementById('form-wallet-deposit');
-            const fWd = document.getElementById('form-wallet-withdraw');
-            const fTr = document.getElementById('form-wallet-transfer');
-            if (fDep) fDep.classList.toggle('hidden', tab !== 'DEPOSIT');
-            if (fWd) fWd.classList.toggle('hidden', tab !== 'WITHDRAW');
-            if (fTr) fTr.classList.toggle('hidden', tab !== 'TRANSFER');
-        };
-
-        window.submitWalletRequest = async function(event, reqType) {
-            if (event) event.preventDefault();
-            if (!requireLogin()) return;
-            const isDep = reqType === 'DEPOSIT';
-            const inputId = ((document.getElementById(isDep ? 'deposit-account-id' : 'withdraw-account-id')?.value) || '').trim().toUpperCase();
-            const amountIDR = Math.round(Number(document.getElementById(isDep ? 'deposit-amount' : 'withdraw-amount')?.value || 0));
-            const note = ((document.getElementById(isDep ? 'deposit-note' : 'withdraw-note')?.value) || '').trim();
-
-            if (!inputId || amountIDR < 1000) {
-                showToast('Nominal Tidak Valid', 'Masukkan ID Investor dan nominal minimal Rp 1.000.', 'error');
-                return;
-            }
-            if (!isDep && state.cashIDR < amountIDR) {
-                showToast('Saldo Tidak Mencukupi', `Saldo Anda saat ini ${formatMoney(state.cashIDR)}.`, 'error');
-                return;
-            }
-
-            try {
-                if (state.db) {
-                    const reqCol = collection(state.db, 'artifacts', 'najmushshaghir-exchange', 'public', 'data', 'wallet_requests');
-                    await addDoc(reqCol, {
-                        type: reqType,
-                        requesterUid: state.user.uid,
-                        requesterEmail: state.user.email || '',
-                        requesterName: state.user.displayName || state.user.email || 'Investor',
-                        targetInvestorCode: inputId,
-                        amountIDR,
-                        note,
-                        status: 'PENDING',
-                        createdAt: Date.now()
-                    });
-                }
-                showToast(
-                    'Pengajuan Terkirim',
-                    `Permintaan ${isDep ? 'Deposit' : 'Withdraw'} ${formatMoney(amountIDR)} untuk ID ${inputId} menunggu persetujuan Admin.`,
-                    'success'
-                );
-                if (event && event.target) event.target.reset();
-                const depId = document.getElementById('deposit-account-id');
-                const wdId = document.getElementById('withdraw-account-id');
-                if (depId) depId.value = state.investorCode || '';
-                if (wdId) wdId.value = state.investorCode || '';
-                loadUserWalletHistory();
-            } catch (err) {
-                showToast('Gagal Mengajukan', err?.message || 'Tidak dapat mengirim permintaan ke server.', 'error');
-            }
-        };
-
-        window.lookupRecipientPreview = async function() {
-            const previewEl = document.getElementById('transfer-recipient-preview');
-            const targetCode = ((document.getElementById('transfer-target-id')?.value) || '').trim().toUpperCase();
-            if (!previewEl) return;
-            if (!targetCode) {
-                previewEl.textContent = 'Masukkan ID tujuan untuk memverifikasi akun penerima.';
-                previewEl.className = 'text-[11px] font-mono text-gray-400 mt-1';
-                return;
-            }
-            if (targetCode === state.investorCode) {
-                previewEl.textContent = 'Tidak dapat mentransfer ke ID Investor sendiri.';
-                previewEl.className = 'text-[11px] font-mono text-rose-400 mt-1';
-                return;
-            }
+        function listenToWalletRequests() {
             if (!state.db) return;
-            try {
-                const invCol = collection(state.db, 'artifacts', 'najmushshaghir-exchange', 'public', 'data', 'investors');
-                const snap = await getDocs(invCol);
-                let found = null;
-                snap.forEach(d => {
-                    const data = d.data();
-                    if ((data.investorCode || '').toUpperCase() === targetCode) {
-                        found = { uid: d.id, ...data };
-                    }
-                });
-                if (found) {
-                    previewEl.textContent = `Akun Ditemukan: ${found.displayName || found.email || targetCode} (${targetCode})`;
-                    previewEl.className = 'text-[11px] font-mono text-emerald-400 mt-1';
-                } else {
-                    previewEl.textContent = `ID ${targetCode} belum terdaftar sebagai akun investor aktif.`;
-                    previewEl.className = 'text-[11px] font-mono text-amber-300 mt-1';
-                }
-            } catch (_) {}
-        };
-
-        window.submitPeerTransfer = async function(event) {
-            if (event) event.preventDefault();
-            if (!requireLogin() || !state.db) return;
-            const targetCode = ((document.getElementById('transfer-target-id')?.value) || '').trim().toUpperCase();
-            const amountIDR = Math.round(Number(document.getElementById('transfer-amount')?.value || 0));
-            const note = ((document.getElementById('transfer-note')?.value) || '').trim() || 'Transfer Saldo Antar-Investor';
-
-            if (!targetCode || targetCode === state.investorCode) {
-                showToast('ID Tujuan Tidak Valid', 'Masukkan ID Investor tujuan yang valid dan berbeda dari akun Anda.', 'error');
-                return;
-            }
-            if (amountIDR < 1000 || state.cashIDR < amountIDR) {
-                showToast('Saldo Tidak Mencukupi', 'Pastikan nominal minimal Rp 1.000 dan saldo kas mencukupi.', 'error');
-                return;
-            }
-
-            try {
-                const invCol = collection(state.db, 'artifacts', 'najmushshaghir-exchange', 'public', 'data', 'investors');
-                const snap = await getDocs(invCol);
-                let recipientDoc = null;
-                snap.forEach(d => {
-                    const data = d.data();
-                    if ((data.investorCode || '').toUpperCase() === targetCode && d.id !== state.user.uid) {
-                        recipientDoc = { ref: d.ref, id: d.id, ...data };
-                    }
-                });
-
-                if (!recipientDoc) {
-                    showToast('Penerima Tidak Ditemukan', `Akun dengan ID ${targetCode} tidak ditemukan.`, 'error');
-                    return;
-                }
-
-                const newSenderCash = Math.max(0, state.cashIDR - amountIDR);
-                const newRecipientCash = Math.max(0, Number(recipientDoc.cashIDR || 0) + amountIDR);
-
-                state.cashIDR = newSenderCash;
-                await savePortfolioToCloud();
-                await updateDoc(recipientDoc.ref, {
-                    cashIDR: newRecipientCash,
-                    updatedAt: Date.now()
-                });
-
-                const reqCol = collection(state.db, 'artifacts', 'najmushshaghir-exchange', 'public', 'data', 'wallet_requests');
-                await addDoc(reqCol, {
-                    type: 'TRANSFER',
-                    requesterUid: state.user.uid,
-                    requesterName: state.user.displayName || state.user.email || 'Investor',
-                    senderCode: state.investorCode,
-                    recipientUid: recipientDoc.id,
-                    targetInvestorCode: targetCode,
-                    amountIDR,
-                    note,
-                    status: 'APPROVED',
-                    createdAt: Date.now()
-                });
-
-                showToast('Transfer Berhasil', `Saldo ${formatMoney(amountIDR)} berhasil dikirim ke ${targetCode}.`, 'success');
-                if (event && event.target) event.target.reset();
-                updateUI();
-                loadUserWalletHistory();
-            } catch (err) {
-                showToast('Transfer Gagal', err?.message || 'Tidak dapat memproses transfer saldo.', 'error');
-            }
-        };
-
-        async function loadUserWalletHistory() {
-            const box = document.getElementById('user-wallet-history');
-            if (!box || !state.db || !state.user) return;
-            try {
-                const reqCol = collection(state.db, 'artifacts', 'najmushshaghir-exchange', 'public', 'data', 'wallet_requests');
-                const snap = await getDocs(reqCol);
-                const items = [];
-                snap.forEach(d => {
-                    const data = d.data();
-                    if (data.requesterUid === state.user.uid || data.recipientUid === state.user.uid) {
-                        items.push(data);
-                    }
-                });
-                items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-                if (items.length === 0) {
-                    box.innerHTML = '<p class="text-gray-500 text-center py-2">Belum ada riwayat aktivitas kas.</p>';
-                    return;
-                }
-                box.innerHTML = items.slice(0, 12).map(it => {
-                    const st = it.status || 'PENDING';
-                    const stColor = st === 'APPROVED' ? 'text-emerald-400' : st === 'REJECTED' ? 'text-rose-400' : 'text-goldLight';
-                    return `
-                        <div class="bg-emeraldDeep/80 border border-emeraldBorder/60 rounded-lg p-2 flex items-center justify-between gap-2">
-                            <div>
-                                <span class="font-bold text-creamText">${escapeHtml(it.type || 'KAS')}</span>
-                                <span class="text-gray-400 text-[10px] ml-1">ID: ${escapeHtml(it.targetInvestorCode || '-')}</span>
-                                <p class="text-[10px] text-gray-500">${escapeHtml(it.note || '')}</p>
-                            </div>
-                            <div class="text-right">
-                                <span class="block font-bold text-creamText">${formatMoney(Number(it.amountIDR || 0))}</span>
-                                <span class="text-[10px] font-bold ${stColor}">${st}</span>
-                            </div>
-                        </div>
-                    `;
-                }).join('');
-            } catch (_) {}
-        }
-
-        function listenToAdminRequests() {
-            if (!state.db || !state.isAdmin) return;
             try {
                 const reqCol = collection(state.db, 'artifacts', 'najmushshaghir-exchange', 'public', 'data', 'wallet_requests');
                 onSnapshot(reqCol, (snap) => {
-                    const all = [];
-                    let pendingCount = 0;
-                    snap.forEach(docSnap => {
-                        const data = { id: docSnap.id, ...docSnap.data() };
-                        all.push(data);
-                        if (data.status === 'PENDING' && (data.type === 'DEPOSIT' || data.type === 'WITHDRAW')) {
-                            pendingCount += 1;
-                        }
-                    });
-                    all.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-
-                    const badge = document.getElementById('admin-pending-badge');
-                    if (badge) {
-                        if (pendingCount > 0) {
-                            badge.textContent = String(pendingCount);
-                            badge.classList.remove('hidden');
-                        } else {
-                            badge.classList.add('hidden');
-                        }
-                    }
-
-                    renderAdminRequestsList(all);
+                    const list = [];
+                    snap.forEach(d => list.push({ id: d.id, ...d.data() }));
+                    list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                    state.allRequests = list;
+                    renderUserWalletHistory();
+                    renderAdminRequestsList();
                 }, (err) => {
-                    console.warn('Pemantauan permintaan admin:', err);
+                    console.warn('Pemantauan permintaan kas:', err);
                 });
             } catch (_) {}
         }
 
-        function renderAdminRequestsList(items) {
-            const listEl = document.getElementById('admin-requests-list');
-            if (!listEl) return;
-            const actionable = items.filter(i => i.type === 'DEPOSIT' || i.type === 'WITHDRAW');
-            if (actionable.length === 0) {
-                listEl.innerHTML = '<p class="text-gray-500 font-mono text-center py-8">Belum ada pengajuan deposit atau withdraw.</p>';
+        function renderUserWalletHistory() {
+            const container = document.getElementById('user-wallet-history');
+            if (!container) return;
+            if (!state.user) {
+                container.innerHTML = `<p class="text-gray-500 text-center py-2">Masuk terlebih dahulu untuk melihat riwayat kas.</p>`;
                 return;
             }
-
-            listEl.innerHTML = actionable.map(req => {
-                const isDep = req.type === 'DEPOSIT';
-                const status = req.status || 'PENDING';
-                const statusBadge = status === 'APPROVED'
-                    ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30'
-                    : status === 'REJECTED'
-                        ? 'bg-rose-500/15 text-rose-400 border-rose-500/30'
-                        : 'bg-goldAccent/15 text-goldLight border-goldAccent/40';
-
-                const buttonsHtml = status === 'PENDING'
-                    ? `
-                        <div class="flex items-center gap-2 pt-2">
-                            <button onclick="reviewWalletRequest('${req.id}', 'APPROVED')" class="flex-1 py-2 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-mono font-bold text-[11px] transition">
-                                Setujui
-                            </button>
-                            <button onclick="reviewWalletRequest('${req.id}', 'REJECTED')" class="flex-1 py-2 px-3 rounded-lg bg-rose-600/80 hover:bg-rose-500 text-white font-mono font-bold text-[11px] transition">
-                                Tolak
-                            </button>
-                        </div>
-                    `
-                    : `<p class="text-[10px] font-mono text-gray-400 pt-1">Status akhir: <strong class="text-creamText">${status}</strong></p>`;
-
+            const mine = state.allRequests.filter(r => r.uid === state.user.uid || r.recipientUid === state.user.uid);
+            if (mine.length === 0) {
+                container.innerHTML = `<p class="text-gray-500 text-center py-2">Belum ada riwayat aktivitas kas.</p>`;
+                return;
+            }
+            container.innerHTML = mine.slice(0, 15).map(r => {
+                const statusMap = {
+                    PENDING: 'text-amber-300 bg-amber-500/15 border-amber-500/40',
+                    APPROVED: 'text-emerald-400 bg-emerald-500/15 border-emerald-500/40',
+                    REJECTED: 'text-rose-400 bg-rose-500/15 border-rose-500/40',
+                    COMPLETED: 'text-emerald-400 bg-emerald-500/15 border-emerald-500/40'
+                };
+                const badge = statusMap[r.status] || statusMap.PENDING;
+                const isIncomingTransfer = r.type === 'TRANSFER' && r.recipientUid === state.user.uid;
+                const typeLabel = isIncomingTransfer ? 'TERIMA TRANSFER' : r.type;
                 return `
-                    <div class="bg-emeraldDeep border border-emeraldBorder rounded-xl p-3.5 space-y-1.5">
-                        <div class="flex items-center justify-between gap-2">
-                            <div class="flex items-center gap-2">
-                                <span class="px-2 py-0.5 rounded font-mono font-bold text-[10px] ${isDep ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}">${req.type}</span>
-                                <span class="font-mono font-bold text-goldLight">${escapeHtml(req.targetInvestorCode || '-')}</span>
+                    <div class="bg-emeraldDeep/80 border border-emeraldBorder rounded-lg p-2.5 flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-1.5">
+                                <span class="font-bold text-creamText">${typeLabel}</span>
+                                <span class="text-goldLight">${formatMoney(r.amountIDR || 0, 'IDR')}</span>
                             </div>
-                            <span class="px-2 py-0.5 rounded-full font-mono text-[10px] font-bold border ${statusBadge}">${status}</span>
+                            <p class="text-[10px] text-gray-400 truncate">${r.note || r.accountId || ''}</p>
                         </div>
-                        <div class="flex justify-between items-center text-xs pt-1">
-                            <span class="text-gray-300">${escapeHtml(req.requesterName || 'Investor')}</span>
-                            <span class="font-mono font-bold text-sm text-creamText">${formatMoney(Number(req.amountIDR || 0))}</span>
-                        </div>
-                        <p class="text-[11px] font-mono text-gray-400">Catatan: ${escapeHtml(req.note || '-')}</p>
-                        ${buttonsHtml}
+                        <span class="px-2 py-0.5 rounded border text-[9px] font-bold shrink-0 ${badge}">${r.status}</span>
                     </div>
                 `;
             }).join('');
         }
 
-        window.reviewWalletRequest = async function(reqId, decision) {
-            if (!state.isAdmin || !state.db) return;
-            try {
-                const reqRef = doc(state.db, 'artifacts', 'najmushshaghir-exchange', 'public', 'data', 'wallet_requests', reqId);
-                const reqSnap = await getDoc(reqRef);
-                if (!reqSnap.exists()) return;
-                const reqData = reqSnap.data();
-                if (reqData.status !== 'PENDING') return;
+        function renderAdminRequestsList() {
+            const listEl = document.getElementById('admin-requests-list');
+            const badgeEl = document.getElementById('admin-pending-badge');
+            const pendingCount = state.allRequests.filter(r => r.status === 'PENDING' && (r.type === 'DEPOSIT' || r.type === 'WITHDRAW')).length;
+            if (badgeEl) {
+                if (pendingCount > 0) {
+                    badgeEl.textContent = pendingCount;
+                    badgeEl.classList.remove('hidden');
+                } else {
+                    badgeEl.classList.add('hidden');
+                }
+            }
+            if (!listEl) return;
+            const actionable = state.allRequests.filter(r => r.type === 'DEPOSIT' || r.type === 'WITHDRAW');
+            if (actionable.length === 0) {
+                listEl.innerHTML = `<p class="text-gray-500 font-mono text-center py-8">Belum ada pengajuan deposit atau withdraw.</p>`;
+                return;
+            }
+            listEl.innerHTML = actionable.map(r => {
+                const isPending = r.status === 'PENDING';
+                const typeColor = r.type === 'DEPOSIT' ? 'text-goldLight' : 'text-emerald-400';
+                return `
+                    <div class="bg-emeraldDeep border border-emeraldBorder rounded-xl p-3.5 space-y-2 font-mono">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <span class="text-xs font-bold ${typeColor}">${r.type}</span>
+                                <span class="text-creamText font-bold ml-1.5">${formatMoney(r.amountIDR || 0, 'IDR')}</span>
+                            </div>
+                            <span class="text-[10px] px-2 py-0.5 rounded bg-emeraldSurface border border-emeraldBorder text-gray-300">${r.status}</span>
+                        </div>
+                        <div class="text-[11px] text-gray-300 space-y-0.5">
+                            <p>ID Akun: <strong class="text-goldAccent">${r.accountId || '-'}</strong> (${r.investorName || 'Investor'})</p>
+                            <p class="text-gray-400">Catatan: ${r.note || '-'}</p>
+                        </div>
+                        ${isPending ? `
+                        <div class="flex gap-2 pt-1">
+                            <button onclick="processWalletRequest('${r.id}', 'APPROVED')" class="flex-1 py-1.5 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px] transition">Setujui</button>
+                            <button onclick="processWalletRequest('${r.id}', 'REJECTED')" class="flex-1 py-1.5 px-3 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-bold text-[11px] transition">Tolak</button>
+                        </div>` : ''}
+                    </div>
+                `;
+            }).join('');
+        }
 
-                const amountIDR = Math.round(Number(reqData.amountIDR || 0));
-                const targetCode = (reqData.targetInvestorCode || '').trim().toUpperCase();
+        async function loadUserAccountData(user) {
+            if (!user) return;
+            state.investorCode = generateInvestorId(user.uid);
+            const emailLower = (user.email || '').toLowerCase();
+            let isAdminRole = emailLower.includes('admin') || emailLower === 'najmushshaghir@gmail.com';
 
-                if (decision === 'APPROVED') {
-                    const invCol = collection(state.db, 'artifacts', 'najmushshaghir-exchange', 'public', 'data', 'investors');
-                    const invSnap = await getDocs(invCol);
-                    let targetDoc = null;
-                    invSnap.forEach(d => {
-                        const data = d.data();
-                        if ((data.investorCode || '').toUpperCase() === targetCode || d.id === reqData.requesterUid) {
-                            if ((data.investorCode || '').toUpperCase() === targetCode) {
-                                targetDoc = { ref: d.ref, id: d.id, ...data };
-                            } else if (!targetDoc) {
-                                targetDoc = { ref: d.ref, id: d.id, ...data };
+            if (state.db) {
+                try {
+                    const invRef = doc(state.db, 'artifacts', 'najmushshaghir-exchange', 'public', 'data', 'investors', user.uid);
+                    const snap = await getDoc(invRef);
+                    if (snap.exists()) {
+                        const d = snap.data();
+                        state.investorCode = d.investorCode || state.investorCode;
+                        state.cashIDR = Math.max(0, Number(d.cashIDR || 0));
+                        state.shares = Math.max(0, Number(d.shares || 0));
+                        const storedAvg = Number(d.avgCostIDR || 0);
+                        state.avgCostIDR = state.shares > 0
+                            ? (storedAvg > 0 ? storedAvg : state.basePriceIDR)
+                            : 0;
+                        if (d.isAdmin === true) isAdminRole = true;
+                    } else {
+                        state.cashIDR = 0;
+                        state.shares = 0;
+                        state.avgCostIDR = 0;
+                        await setDoc(invRef, {
+                            uid: user.uid,
+                            investorCode: state.investorCode,
+                            email: user.email || '',
+                            displayName: user.displayName || (isAdminRole ? 'Administrator Balai' : 'Investor NJMS'),
+                            cashIDR: 0,
+                            shares: 0,
+                            avgCostIDR: 0,
+                            isAdmin: isAdminRole,
+                            createdAt: Date.now()
+                        });
+                    }
+
+                    onSnapshot(invRef, (liveSnap) => {
+                        if (liveSnap.exists()) {
+                            const d = liveSnap.data();
+                            state.cashIDR = Math.max(0, Number(d.cashIDR || 0));
+                            state.shares = Math.max(0, Number(d.shares || 0));
+                            const storedAvg = Number(d.avgCostIDR || 0);
+                            state.avgCostIDR = state.shares > 0
+                                ? (storedAvg > 0 ? storedAvg : state.basePriceIDR)
+                                : 0;
+                            if (d.isAdmin === true) {
+                                state.isAdmin = true;
+                                document.getElementById('admin-drawer-section')?.classList.remove('hidden');
                             }
+                            updateUI();
                         }
                     });
-
-                    if (!targetDoc) {
-                        showToast('Akun Tidak Ditemukan', `Akun investor dengan ID ${targetCode} tidak ditemukan.`, 'error');
-                        return;
-                    }
-
-                    const currentCash = Math.max(0, Number(targetDoc.cashIDR || 0));
-                    if (reqData.type === 'DEPOSIT') {
-                        const nextCash = currentCash + amountIDR;
-                        await updateDoc(targetDoc.ref, { cashIDR: nextCash, updatedAt: Date.now() });
-                        if (state.user && state.user.uid === targetDoc.id) state.cashIDR = nextCash;
-                    } else if (reqData.type === 'WITHDRAW') {
-                        if (currentCash < amountIDR) {
-                            showToast('Saldo Investor Kurang', 'Saldo akun investor tidak mencukupi untuk penarikan ini.', 'error');
-                            return;
-                        }
-                        const nextCash = currentCash - amountIDR;
-                        await updateDoc(targetDoc.ref, { cashIDR: nextCash, updatedAt: Date.now() });
-                        if (state.user && state.user.uid === targetDoc.id) state.cashIDR = nextCash;
-                    }
+                } catch (err) {
+                    console.warn('Sinkronisasi profil akun:', err);
                 }
-
-                await updateDoc(reqRef, {
-                    status: decision,
-                    reviewedAt: Date.now(),
-                    reviewedBy: state.user?.email || 'Admin'
-                });
-
-                updateUI();
-                showToast(
-                    decision === 'APPROVED' ? 'Permintaan Disetujui' : 'Permintaan Ditolak',
-                    `Pengajuan ${reqData.type} (${targetCode}) senilai ${formatMoney(amountIDR)} telah diperbarui.`,
-                    decision === 'APPROVED' ? 'success' : 'info'
-                );
-            } catch (err) {
-                showToast('Gagal Memproses', err?.message || 'Terjadi kesalahan saat memproses permintaan.', 'error');
             }
-        };
 
-        async function fetchDailyExchangeRates() {
-            try {
-                const res = await fetch('https://open.er-api.com/v6/latest/IDR');
-                if (!res.ok) return;
-                const json = await res.json();
-                if (json && json.result === 'success' && json.rates) {
-                    if (typeof json.rates.USD === 'number' && json.rates.USD > 0) state.rates.USD = json.rates.USD;
-                    if (typeof json.rates.EUR === 'number' && json.rates.EUR > 0) state.rates.EUR = json.rates.EUR;
-                    updateUI();
-                    drawChart();
-                }
-            } catch (_) {}
-        }
-
-        function formatMoney(amountIDR) {
-            const val = Number(amountIDR || 0);
-            if (state.currency === 'USD') {
-                const conv = val * state.rates.USD;
-                return `$${conv.toLocaleString('en-US', { minimumFractionDigits: conv < 1 ? 4 : 2, maximumFractionDigits: conv < 1 ? 4 : 2 })}`;
+            state.isAdmin = isAdminRole;
+            const adminSec = document.getElementById('admin-drawer-section');
+            if (adminSec) {
+                if (state.isAdmin) adminSec.classList.remove('hidden');
+                else adminSec.classList.add('hidden');
             }
-            if (state.currency === 'EUR') {
-                const conv = val * state.rates.EUR;
-                return `€${conv.toLocaleString('de-DE', { minimumFractionDigits: conv < 1 ? 4 : 2, maximumFractionDigits: conv < 1 ? 4 : 2 })}`;
-            }
-            return `Rp ${Math.round(val).toLocaleString('id-ID')}`;
-        }
-
-        function requireLogin() {
-            if (!state.user) {
-                openModal('auth-modal');
-                showToast('Perlu Masuk Akun', 'Silakan masuk terlebih dahulu untuk menggunakan fitur ini.', 'info');
-                return false;
-            }
-            return true;
-        }
-
-        function updateAuthUI() {
-            const labelEl = document.getElementById('header-auth-label');
-            const authBtn = document.getElementById('header-auth-btn');
-            const banner = document.getElementById('guest-readonly-banner');
-            const adminSection = document.getElementById('admin-drawer-section');
-
-            if (state.user) {
-                const shortName = state.isAdmin
-                    ? 'Admin'
-                    : (state.user.displayName ? state.user.displayName.split(' ')[0] : (state.investorCode || 'Investor'));
-                if (labelEl) labelEl.textContent = `${shortName} (Keluar)`;
-                if (authBtn) authBtn.onclick = () => logoutAccount();
-                if (banner) banner.classList.add('hidden');
-                if (adminSection) adminSection.classList.toggle('hidden', !state.isAdmin);
-            } else {
-                if (labelEl) labelEl.textContent = 'Masuk';
-                if (authBtn) authBtn.onclick = () => openModal('auth-modal');
-                if (banner) banner.classList.remove('hidden');
-                if (adminSection) adminSection.classList.add('hidden');
-            }
+            renderUserWalletHistory();
+            updateUI();
         }
 
         function updateUI() {
@@ -2051,349 +1306,274 @@
             const supEl = document.getElementById('stat-support-count');
             const sentEl = document.getElementById('stat-sentiment');
 
+            const pctChange = ((state.currentPriceIDR - state.basePriceIDR) / state.basePriceIDR) * 100;
             if (priceEl) priceEl.textContent = formatMoney(state.currentPriceIDR);
-
-            const firstPrice = state.history.length > 0 ? state.history[0].price : state.basePriceIDR;
-            const pctChange = firstPrice > 0 ? (((state.currentPriceIDR - firstPrice) / firstPrice) * 100) : 0;
             if (changeEl) {
-                const sign = pctChange >= 0 ? '+' : '';
-                changeEl.textContent = `${sign}${pctChange.toFixed(2)}%`;
-                changeEl.className = pctChange >= 0 ? 'text-[11px] font-semibold text-emerald-400' : 'text-[11px] font-semibold text-rose-400';
+                changeEl.textContent = `${pctChange >= 0 ? '+' : ''}${pctChange.toFixed(2)}%`;
+                changeEl.className = `text-[11px] font-semibold ${pctChange >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
             }
-
             if (hlEl) hlEl.textContent = `${formatMoney(state.highPriceIDR)} / ${formatMoney(state.lowPriceIDR)}`;
-            if (supEl) supEl.textContent = `${Number(state.supportClicks || 0).toLocaleString('id-ID')} Dukungan`;
+            if (supEl) supEl.textContent = `${state.supportClicks.toLocaleString('id-ID')} Dukungan`;
 
-            const net = state.buyPressure - state.sellPressure;
+            const totalPressure = Math.max(1, state.buyPressure + state.sellPressure + 10);
+            const buyPct = Math.min(92, Math.max(8, Math.round(((state.buyPressure + 5) / totalPressure) * 100)));
+            const sellPct = 100 - buyPct;
+
             if (sentEl) {
-                if (net > 1.2) {
-                    sentEl.textContent = 'Dominasi Beli';
-                    sentEl.className = 'text-xs sm:text-sm font-semibold text-emerald-400';
-                } else if (net < -1.2) {
-                    sentEl.textContent = 'Tekanan Jual';
-                    sentEl.className = 'text-xs sm:text-sm font-semibold text-rose-400';
-                } else {
-                    sentEl.textContent = 'Akumulasi Sehat';
-                    sentEl.className = 'text-xs sm:text-sm font-semibold text-emerald-400';
-                }
+                sentEl.textContent = buyPct >= 55 ? 'Akumulasi Sehat' : buyPct <= 45 ? 'Distribusi Ringan' : 'Konsolidasi Stabil';
+                sentEl.className = `text-xs sm:text-sm font-semibold ${buyPct >= 50 ? 'text-emerald-400' : 'text-rose-400'}`;
             }
 
-            const uidDisp = document.getElementById('investor-uid-display');
-            const shEl = document.getElementById('port-shares');
-            const valEl = document.getElementById('port-value');
-            const pnlEl = document.getElementById('port-pnl');
-            const cashEl = document.getElementById('port-cash');
+            const rsiVal = Math.min(88, Math.max(18, 50 + (buyPct - 50) * 0.75 + (pctChange * 0.15)));
+            const rsiLabel = rsiVal >= 70 ? 'Overbought' : rsiVal <= 30 ? 'Oversold' : 'Netral';
+            const rsiStr = `${rsiVal.toFixed(2)} (${rsiLabel})`;
+            const topRsi = document.getElementById('indicator-rsi');
+            const cardRsi = document.getElementById('ind-card-rsi');
+            if (topRsi) topRsi.textContent = `RSI(14): ${rsiStr}`;
+            if (cardRsi) cardRsi.textContent = rsiStr;
+
+            const sentPctEl = document.getElementById('ind-card-sentiment-pct');
+            const buyBar = document.getElementById('sentiment-buy-bar');
+            const sellBar = document.getElementById('sentiment-sell-bar');
+            if (sentPctEl) sentPctEl.textContent = `${buyPct}% Beli / ${sellPct}% Jual`;
+            if (buyBar) buyBar.style.width = `${buyPct}%`;
+            if (sellBar) sellBar.style.width = `${sellPct}%`;
+
+            const capEl = document.getElementById('ind-card-cap');
+            if (capEl) capEl.textContent = formatMoney(state.currentPriceIDR * 1000000);
+
+            // Portfolio & P/L Calculation
             const lotsOwned = Math.floor(state.shares / 100);
             const portValueIDR = state.shares * state.currentPriceIDR;
-            const costBasisIDR = state.shares * (state.avgCostIDR || state.currentPriceIDR);
+            const effectiveAvgCost = state.shares > 0
+                ? (state.avgCostIDR > 0 ? state.avgCostIDR : state.basePriceIDR)
+                : 0;
+            const costBasisIDR = state.shares * effectiveAvgCost;
             const pnlIDR = state.shares > 0 ? (portValueIDR - costBasisIDR) : 0;
             const pnlPct = (state.shares > 0 && costBasisIDR > 0) ? ((pnlIDR / costBasisIDR) * 100) : 0;
 
-            if (uidDisp) uidDisp.textContent = state.investorCode || 'BELUM MASUK';
-            if (shEl) shEl.textContent = `${state.shares.toLocaleString('id-ID')} Lembar (${lotsOwned.toLocaleString('id-ID')} Lot)`;
-            if (valEl) valEl.textContent = formatMoney(portValueIDR);
-            if (pnlEl) {
-                const sign = pnlIDR > 0 ? '+' : '';
-                pnlEl.textContent = `${sign}${formatMoney(pnlIDR)} (${sign}${pnlPct.toFixed(2)}%)`;
-                pnlEl.className = pnlIDR > 0
-                    ? 'font-mono font-semibold text-emerald-400'
-                    : pnlIDR < 0
-                        ? 'font-mono font-semibold text-rose-400'
-                        : 'font-mono font-semibold text-gray-300';
-            }
-            if (cashEl) cashEl.textContent = formatMoney(state.cashIDR);
+            const uidDisp = document.getElementById('investor-uid-display');
+            const sharesDisp = document.getElementById('port-shares');
+            const valDisp = document.getElementById('port-value');
+            const pnlDisp = document.getElementById('port-pnl');
+            const cashDisp = document.getElementById('port-cash');
 
-            const certId = document.getElementById('cert-investor-id');
-            const certSh = document.getElementById('cert-shares');
-            const certVal = document.getElementById('cert-value');
-            if (certId) certId.textContent = state.investorCode || 'GUEST-VIEW';
-            if (certSh) certSh.textContent = `${state.shares.toLocaleString('id-ID')} Lembar (${lotsOwned.toLocaleString('id-ID')} Lot)`;
-            if (certVal) certVal.textContent = formatMoney(portValueIDR);
+            if (uidDisp) uidDisp.textContent = state.investorCode || 'BELUM MASUK';
+            if (sharesDisp) sharesDisp.textContent = `${state.shares.toLocaleString('id-ID')} Lembar (${lotsOwned} Lot)`;
+            if (valDisp) valDisp.textContent = formatMoney(portValueIDR);
+            if (pnlDisp) {
+                const sign = pnlIDR > 0 ? '+' : '';
+                pnlDisp.textContent = `${sign}${formatMoney(pnlIDR)} (${sign}${pnlPct.toFixed(2)}%)`;
+                pnlDisp.className = `font-mono font-semibold ${pnlIDR > 0 ? 'text-emerald-400' : pnlIDR < 0 ? 'text-rose-400' : 'text-gray-300'}`;
+            }
+            if (cashDisp) cashDisp.textContent = formatMoney(state.cashIDR);
 
             const wUid = document.getElementById('wallet-modal-uid');
             const wBal = document.getElementById('wallet-modal-balance');
             if (wUid) wUid.textContent = state.investorCode || '-';
-            if (wBal) wBal.textContent = formatMoney(state.cashIDR);
+            if (wBal) wBal.textContent = formatMoney(state.cashIDR, 'IDR');
+
+            const cUid = document.getElementById('cert-investor-id');
+            const cSh = document.getElementById('cert-shares');
+            const cVal = document.getElementById('cert-value');
+            if (cUid) cUid.textContent = state.investorCode || 'TAMU (SILAKAN MASUK)';
+            if (cSh) cSh.textContent = `${state.shares.toLocaleString('id-ID')} Lembar (${lotsOwned} Lot)`;
+            if (cVal) cVal.textContent = formatMoney(portValueIDR);
 
             updateOrderEstimate();
-            calculateProjection();
             renderOrderBook();
-            updateIndicatorsPanel();
-        }
-
-        function updateIndicatorsPanel() {
-            const rsiVal = computeRSI(state.history, 14);
-            const rsiLabel = rsiVal >= 70 ? 'Jenuh Beli' : rsiVal <= 30 ? 'Jenuh Jual' : 'Netral';
-            const rsiColor = rsiVal >= 70 ? 'text-emerald-400' : rsiVal <= 30 ? 'text-rose-400' : 'text-goldLight';
-
-            const topRsi = document.getElementById('indicator-rsi');
-            const cardRsi = document.getElementById('ind-card-rsi');
-            if (topRsi) {
-                topRsi.textContent = `RSI(14): ${rsiVal.toFixed(2)} (${rsiLabel})`;
-                topRsi.className = rsiColor;
-            }
-            if (cardRsi) {
-                cardRsi.textContent = `${rsiVal.toFixed(2)} (${rsiLabel})`;
-                cardRsi.className = `font-bold ${rsiColor}`;
-            }
-
-            const totalPress = Math.max(1, state.buyPressure + state.sellPressure);
-            const buyRatio = state.buyPressure === 0 && state.sellPressure === 0
-                ? 54
-                : Math.round((state.buyPressure / totalPress) * 100);
-            const clampedBuy = Math.max(15, Math.min(85, buyRatio));
-            const sellRatio = 100 - clampedBuy;
-
-            const sentPct = document.getElementById('ind-card-sentiment-pct');
-            const buyBar = document.getElementById('sentiment-buy-bar');
-            const sellBar = document.getElementById('sentiment-sell-bar');
-            if (sentPct) sentPct.textContent = `${clampedBuy}% Beli / ${sellRatio}% Jual`;
-            if (buyBar) buyBar.style.width = `${clampedBuy}%`;
-            if (sellBar) sellBar.style.width = `${sellRatio}%`;
-
-            const totalSupplyShares = 1000000;
-            const capIDR = state.currentPriceIDR * totalSupplyShares;
-            const capEl = document.getElementById('ind-card-cap');
-            if (capEl) capEl.textContent = formatMoney(capIDR);
-        }
-
-        function computeRSI(series, period = 14) {
-            if (!series || series.length < period + 1) return 52.5;
-            let gains = 0;
-            let losses = 0;
-            for (let i = series.length - period; i < series.length; i++) {
-                const diff = series[i].price - series[i - 1].price;
-                if (diff >= 0) gains += diff;
-                else losses += Math.abs(diff);
-            }
-            if (losses === 0) return 72.0;
-            const rs = gains / losses;
-            return 100 - (100 / (1 + rs));
         }
 
         function renderOrderBook() {
-            const bidEl = document.getElementById('orderbook-bids');
-            const askEl = document.getElementById('orderbook-asks');
-            if (!bidEl || !askEl) return;
+            const bidsEl = document.getElementById('orderbook-bids');
+            const asksEl = document.getElementById('orderbook-asks');
+            if (!bidsEl || !asksEl) return;
 
             const p = state.currentPriceIDR;
-            const bids = [
-                { price: Math.max(1, p - 1), lot: 124 },
-                { price: Math.max(1, p - 2), lot: 280 },
-                { price: Math.max(1, p - 4), lot: 415 },
-                { price: Math.max(1, p - 7), lot: 630 }
-            ];
-            const asks = [
-                { price: p + 1, lot: 95 },
-                { price: p + 3, lot: 210 },
-                { price: p + 5, lot: 360 },
-                { price: p + 8, lot: 540 }
-            ];
-
-            bidEl.innerHTML = bids.map(b => `
-                <div class="flex justify-between py-1.5 text-emerald-400">
-                    <span>${formatMoney(b.price)}</span>
-                    <span>${b.lot}</span>
-                </div>
-            `).join('');
-
-            askEl.innerHTML = asks.map(a => `
-                <div class="flex justify-between py-1.5 text-rose-400">
-                    <span>${formatMoney(a.price)}</span>
-                    <span>${a.lot}</span>
-                </div>
-            `).join('');
-        }
-
-        function renderRunningText() {
-            const track = document.getElementById('running-text-track');
-            if (!track) return;
-            const joined = state.runningTexts.map(t => `<span class="mx-6">${escapeHtml(t)}</span>`).join('');
-            track.innerHTML = `${joined}${joined}`;
-        }
-
-        function startSplashScreen() {
-            const splash = document.getElementById('splash-screen');
-            const bar = document.getElementById('splash-progress');
-            if (!splash) return;
-            const duration = 3000;
-            const startTime = Date.now();
-
-            const timer = setInterval(() => {
-                const elapsed = Date.now() - startTime;
-                const pct = Math.min(100, (elapsed / duration) * 100);
-                if (bar) bar.style.width = `${pct}%`;
-                if (elapsed >= duration) {
-                    clearInterval(timer);
-                    splash.classList.add('opacity-0', 'pointer-events-none');
-                    setTimeout(() => {
-                        splash.classList.add('hidden');
-                        resizeCanvas();
-                        drawChart();
-                    }, 500);
-                }
-            }, 50);
-        }
-
-        function resizeCanvas() {
-            const container = document.getElementById('chart-container');
-            const canvas = document.getElementById('marketCanvas');
-            if (!container || !canvas) return;
-            const rect = container.getBoundingClientRect();
-            const dpr = window.devicePixelRatio || 1;
-            const w = Math.max(240, Math.floor(rect.width));
-            const h = Math.max(180, Math.floor(rect.height));
-            canvas.width = w * dpr;
-            canvas.height = h * dpr;
-            const ctx = canvas.getContext('2d');
-            if (ctx) {
-                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            let bidsHtml = '';
+            let asksHtml = '';
+            for (let i = 1; i <= 5; i++) {
+                const bidPrice = Math.max(50, p - i);
+                const askPrice = p + i;
+                const bidLot = Math.max(3, Math.round(18 + Math.sin(p + i) * 9 + i * 4));
+                const askLot = Math.max(2, Math.round(14 + Math.cos(p + i) * 7 + i * 3));
+                bidsHtml += `<div class="flex justify-between py-1.5"><span class="text-emerald-400">${formatMoney(bidPrice)}</span><span class="text-creamText">${bidLot}</span></div>`;
+                asksHtml += `<div class="flex justify-between py-1.5"><span class="text-rose-400">${formatMoney(askPrice)}</span><span class="text-creamText">${askLot}</span></div>`;
             }
+            bidsEl.innerHTML = bidsHtml;
+            asksEl.innerHTML = asksHtml;
         }
 
         function drawChart() {
             const canvas = document.getElementById('marketCanvas');
             const container = document.getElementById('chart-container');
             if (!canvas || !container || state.history.length < 2) return;
+
+            const dpr = window.devicePixelRatio || 1;
+            const width = container.clientWidth;
+            const height = container.clientHeight;
+            if (width <= 0 || height <= 0) return;
+
+            canvas.width = Math.floor(width * dpr);
+            canvas.height = Math.floor(height * dpr);
             const ctx = canvas.getContext('2d');
-            if (!ctx) return;
-
-            const rect = container.getBoundingClientRect();
-            const width = Math.max(240, rect.width);
-            const height = Math.max(180, rect.height);
-
+            ctx.scale(dpr, dpr);
             ctx.clearRect(0, 0, width, height);
 
-            const padLeft = 12;
-            const padRight = 64;
-            const padTop = 16;
+            const padLeft = 14;
+            const padRight = 56;
+            const padTop = 18;
             const padBottom = 26;
             const plotW = Math.max(40, width - padLeft - padRight);
             const plotH = Math.max(40, height - padTop - padBottom);
 
-            const prices = state.history.map(d => d.price);
-            if (state.indicators.ma) {
-                for (let i = 6; i < state.history.length; i++) {
-                    const avg = state.history.slice(i - 6, i + 1).reduce((s, x) => s + x.price, 0) / 7;
-                    prices.push(avg);
-                }
-            }
+            const prices = state.history.map(h => h.price);
+            const rawMin = Math.min(...prices);
+            const rawMax = Math.max(...prices);
+            const span = Math.max(4, rawMax - rawMin);
+            const minP = Math.max(1, rawMin - span * 0.15);
+            const maxP = rawMax + span * 0.15;
 
-            let minP = Math.min(...prices);
-            let maxP = Math.max(...prices);
-            if (minP === maxP) {
-                minP = Math.max(1, minP - 5);
-                maxP = maxP + 5;
-            }
-            const spanP = Math.max(1, maxP - minP);
+            const firstP = prices[0];
+            const lastP = prices[prices.length - 1];
+            const isUptrend = lastP >= firstP;
+            const mainStrokeColor = isUptrend ? '#10b981' : '#f43f5e';
+            const fillTopColor = isUptrend ? 'rgba(16, 185, 129, 0.28)' : 'rgba(244, 63, 94, 0.28)';
+            const fillBottomColor = isUptrend ? 'rgba(16, 185, 129, 0.0)' : 'rgba(244, 63, 94, 0.0)';
 
-            const getX = (idx) => padLeft + (idx / Math.max(1, state.history.length - 1)) * plotW;
-            const getY = (price) => padTop + (1 - (price - minP) / spanP) * plotH;
+            const getX = (idx) => padLeft + (idx / (state.history.length - 1)) * plotW;
+            const getY = (val) => padTop + (1 - (val - minP) / (maxP - minP)) * plotH;
 
-            ctx.strokeStyle = 'rgba(21, 59, 43, 0.55)';
+            // Grid lines & Y-axis price labels
+            ctx.strokeStyle = 'rgba(21, 59, 43, 0.65)';
             ctx.lineWidth = 1;
-            ctx.font = '10px "JetBrains Mono", monospace';
             ctx.fillStyle = '#9ca3af';
+            ctx.font = '10px "JetBrains Mono", monospace';
             ctx.textAlign = 'left';
 
-            const rows = 4;
-            for (let r = 0; r <= rows; r++) {
-                const y = padTop + (r / rows) * plotH;
-                const priceVal = maxP - (r / rows) * spanP;
+            const gridSteps = 4;
+            for (let g = 0; g <= gridSteps; g++) {
+                const ratio = g / gridSteps;
+                const y = padTop + ratio * plotH;
+                const val = maxP - ratio * (maxP - minP);
                 ctx.beginPath();
                 ctx.moveTo(padLeft, y);
-                ctx.lineTo(padLeft + plotW, y);
+                ctx.lineTo(width - padRight, y);
                 ctx.stroke();
-                ctx.fillText(formatMoney(priceVal), padLeft + plotW + 6, y + 3);
+                ctx.fillText(Math.round(val).toLocaleString('id-ID'), width - padRight + 6, y + 3);
             }
 
+            // Volume bars
             if (state.indicators.vol) {
-                const maxVol = Math.max(1, ...state.history.map(d => d.volume));
+                const maxVol = Math.max(...state.history.map(h => h.volume || 1));
                 const barW = Math.max(2, (plotW / state.history.length) * 0.55);
                 state.history.forEach((pt, idx) => {
-                    const x = getX(idx) - barW / 2;
-                    const barH = (pt.volume / maxVol) * (plotH * 0.25);
-                    const isUp = idx === 0 || pt.price >= state.history[idx - 1].price;
-                    ctx.fillStyle = isUp ? 'rgba(16, 185, 129, 0.24)' : 'rgba(244, 63, 94, 0.24)';
-                    ctx.fillRect(x, padTop + plotH - barH, barW, barH);
+                    const vx = getX(idx) - barW / 2;
+                    const vh = ((pt.volume || 1) / maxVol) * (plotH * 0.24);
+                    const vy = padTop + plotH - vh;
+                    const prevVal = idx > 0 ? state.history[idx - 1].price : pt.price;
+                    ctx.fillStyle = pt.price >= prevVal ? 'rgba(16, 185, 129, 0.25)' : 'rgba(244, 63, 94, 0.25)';
+                    ctx.fillRect(vx, vy, barW, vh);
                 });
             }
 
-            const firstPrice = state.history[0].price;
-            const lastPrice = state.history[state.history.length - 1].price;
-            const isTrendUp = lastPrice >= firstPrice;
-            const mainStrokeColor = isTrendUp ? '#10b981' : '#f43f5e';
-
-            const areaGrad = ctx.createLinearGradient(0, padTop, 0, padTop + plotH);
-            if (isTrendUp) {
-                areaGrad.addColorStop(0, 'rgba(16, 185, 129, 0.30)');
-                areaGrad.addColorStop(1, 'rgba(16, 185, 129, 0.0)');
-            } else {
-                areaGrad.addColorStop(0, 'rgba(244, 63, 94, 0.30)');
-                areaGrad.addColorStop(1, 'rgba(244, 63, 94, 0.0)');
-            }
+            // Area Gradient
+            const grad = ctx.createLinearGradient(0, padTop, 0, padTop + plotH);
+            grad.addColorStop(0, fillTopColor);
+            grad.addColorStop(1, fillBottomColor);
 
             ctx.beginPath();
             state.history.forEach((pt, idx) => {
-                const px = getX(idx);
-                const py = getY(pt.price);
-                if (idx === 0) ctx.moveTo(px, py);
-                else ctx.lineTo(px, py);
+                const x = getX(idx);
+                const y = getY(pt.price);
+                if (idx === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
             });
             ctx.lineTo(getX(state.history.length - 1), padTop + plotH);
             ctx.lineTo(getX(0), padTop + plotH);
             ctx.closePath();
-            ctx.fillStyle = areaGrad;
+            ctx.fillStyle = grad;
             ctx.fill();
 
+            // Main Price Line (Solid Green if Up, Solid Red if Down)
             ctx.beginPath();
             state.history.forEach((pt, idx) => {
-                const px = getX(idx);
-                const py = getY(pt.price);
-                if (idx === 0) ctx.moveTo(px, py);
-                else ctx.lineTo(px, py);
+                const x = getX(idx);
+                const y = getY(pt.price);
+                if (idx === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
             });
             ctx.strokeStyle = mainStrokeColor;
             ctx.lineWidth = 2.4;
             ctx.lineJoin = 'round';
-            ctx.lineCap = 'round';
             ctx.stroke();
 
+            // Moving Average MA-7
             if (state.indicators.ma && state.history.length >= 7) {
                 ctx.beginPath();
-                for (let i = 6; i < state.history.length; i++) {
-                    const avg = state.history.slice(i - 6, i + 1).reduce((s, x) => s + x.price, 0) / 7;
-                    const mx = getX(i);
-                    const my = getY(avg);
-                    if (i === 6) ctx.moveTo(mx, my);
-                    else ctx.lineTo(mx, my);
+                for (let idx = 6; idx < state.history.length; idx++) {
+                    let sum = 0;
+                    for (let k = 0; k < 7; k++) sum += state.history[idx - k].price;
+                    const avg = sum / 7;
+                    const x = getX(idx);
+                    const y = getY(avg);
+                    if (idx === 6) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
                 }
                 ctx.strokeStyle = '#d4af37';
-                ctx.lineWidth = 1.5;
+                ctx.lineWidth = 1.4;
+                ctx.setLineDash([4, 3]);
                 ctx.stroke();
+                ctx.setLineDash([]);
             }
 
-            const lastIdx = state.history.length - 1;
-            const lastX = getX(lastIdx);
-            const lastY = getY(state.history[lastIdx].price);
+            // Current Price Dot
+            const lastX = getX(state.history.length - 1);
+            const lastY = getY(lastP);
             ctx.beginPath();
             ctx.arc(lastX, lastY, 4.2, 0, Math.PI * 2);
             ctx.fillStyle = mainStrokeColor;
             ctx.fill();
 
+            // X-Axis Time Labels
+            const cfg = TIMEFRAME_CONFIG[state.timeframe] || TIMEFRAME_CONFIG['1M'];
+            ctx.fillStyle = '#9ca3af';
+            ctx.font = '10px "JetBrains Mono", monospace';
+            const tickCount = 4;
+            for (let tIdx = 0; tIdx <= tickCount; tIdx++) {
+                const hIdx = Math.min(state.history.length - 1, Math.round((tIdx / tickCount) * (state.history.length - 1)));
+                const pt = state.history[hIdx];
+                if (!pt) continue;
+                const tx = getX(hIdx);
+                const dObj = pt.time instanceof Date ? pt.time : new Date(pt.time || Date.now());
+                let lbl = '';
+                if (cfg.fmt === 'year') {
+                    lbl = dObj.toLocaleDateString('id-ID', { month: 'short', year: '2-digit' });
+                } else if (cfg.fmt === 'date') {
+                    lbl = dObj.toLocaleDateString('id-ID', { day: '2-digit', month: 'short' });
+                } else {
+                    lbl = dObj.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+                }
+                ctx.textAlign = tIdx === 0 ? 'left' : tIdx === tickCount ? 'right' : 'center';
+                ctx.fillText(lbl, tx, height - 8);
+            }
+
+            // Hover Crosshair
             if (state.hoverIndex >= 0 && state.hoverIndex < state.history.length) {
                 const hp = state.history[state.hoverIndex];
                 const hx = getX(state.hoverIndex);
                 const hy = getY(hp.price);
 
-                ctx.save();
-                ctx.setLineDash([4, 4]);
-                ctx.strokeStyle = 'rgba(243, 212, 116, 0.5)';
+                ctx.strokeStyle = 'rgba(212, 175, 55, 0.55)';
+                ctx.lineWidth = 1;
+                ctx.setLineDash([3, 3]);
                 ctx.beginPath();
                 ctx.moveTo(hx, padTop);
                 ctx.lineTo(hx, padTop + plotH);
+                ctx.moveTo(padLeft, hy);
+                ctx.lineTo(width - padRight, hy);
                 ctx.stroke();
-                ctx.restore();
+                ctx.setLineDash([]);
 
                 ctx.beginPath();
                 ctx.arc(hx, hy, 5, 0, Math.PI * 2);
@@ -2402,84 +1582,50 @@
 
                 const infoEl = document.getElementById('chart-hover-info');
                 if (infoEl) {
-                    const tStr = hp.time instanceof Date
-                        ? hp.time.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' })
-                        : '';
-                    infoEl.textContent = `${tStr} • Harga: ${formatMoney(hp.price)} • Vol: ${Math.round(hp.volume).toLocaleString('id-ID')}`;
+                    const dObj = hp.time instanceof Date ? hp.time : new Date(hp.time || Date.now());
+                    const tStr = cfg.fmt === 'time'
+                        ? dObj.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' })
+                        : dObj.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+                    infoEl.textContent = `[${cfg.label}] ${tStr} • Harga: ${formatMoney(hp.price)} • Vol: ${Math.round(hp.volume).toLocaleString('id-ID')}`;
                 }
             }
         }
 
-        function setupChartInteraction() {
+        function bindChartEvents() {
             const canvas = document.getElementById('marketCanvas');
             if (!canvas) return;
             const handleMove = (clientX) => {
                 const rect = canvas.getBoundingClientRect();
-                const padLeft = 12;
-                const padRight = 64;
-                const plotW = Math.max(40, rect.width - padLeft - padRight);
-                const relX = Math.max(0, Math.min(plotW, clientX - rect.left - padLeft));
-                const idx = Math.round((relX / plotW) * Math.max(0, state.history.length - 1));
-                state.hoverIndex = idx;
+                const x = clientX - rect.left;
+                const plotW = Math.max(40, rect.width - 70);
+                const ratio = Math.min(1, Math.max(0, (x - 14) / plotW));
+                state.hoverIndex = Math.round(ratio * (state.history.length - 1));
                 drawChart();
             };
-
             canvas.addEventListener('mousemove', (e) => handleMove(e.clientX));
-            canvas.addEventListener('touchmove', (e) => {
-                if (e.touches && e.touches.length > 0) handleMove(e.touches[0].clientX);
-            }, { passive: true });
             canvas.addEventListener('mouseleave', () => {
                 state.hoverIndex = -1;
                 const infoEl = document.getElementById('chart-hover-info');
                 if (infoEl) infoEl.textContent = 'Arahkan kursor atau sentuh grafik untuk detail titik harga';
                 drawChart();
             });
+            canvas.addEventListener('touchmove', (e) => {
+                if (e.touches && e.touches[0]) handleMove(e.touches[0].clientX);
+            }, { passive: true });
+            window.addEventListener('resize', drawChart);
         }
 
+        // Global UI & Action Handlers
         window.toggleDrawer = function(open) {
             const drawer = document.getElementById('nav-drawer');
             const backdrop = document.getElementById('drawer-backdrop');
             if (!drawer || !backdrop) return;
             if (open) {
-                drawer.classList.remove('-translate-x-full');
                 backdrop.classList.remove('hidden');
+                drawer.classList.remove('-translate-x-full');
             } else {
                 drawer.classList.add('-translate-x-full');
                 backdrop.classList.add('hidden');
-            }
-        };
-
-        window.navigateMenu = function(target) {
-            toggleDrawer(false);
-            if (target === 'terminal') {
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            } else if (target === 'orderbook') {
-                document.getElementById('orderbook-bids')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            } else if (target === 'wallet') {
-                openWalletModal('DEPOSIT');
-            } else if (target === 'allocation') {
-                openModal('allocation-modal');
-            } else if (target === 'certificate') {
-                openModal('certificate-modal');
-            } else if (target === 'calculator') {
-                calculateProjection();
-                openModal('calculator-modal');
-            } else if (target === 'profile') {
-                openModal('profile-modal');
-            } else if (target === 'admin-requests') {
-                if (!state.isAdmin) {
-                    showToast('Akses Terbatas', 'Menu ini khusus untuk Administrator.', 'error');
-                    return;
-                }
-                openModal('admin-requests-modal');
-            } else if (target === 'admin-ticker') {
-                if (!state.isAdmin) {
-                    showToast('Akses Terbatas', 'Menu ini khusus untuk Administrator.', 'error');
-                    return;
-                }
-                const ta = document.getElementById('admin-ticker-input');
-                if (ta) ta.value = state.runningTexts.join('\n');
-                openModal('admin-ticker-modal');
             }
         };
 
@@ -2497,71 +1643,645 @@
             el.classList.remove('flex');
         };
 
-        window.copyInvestorId = function() {
-            if (!state.investorCode) {
-                showToast('Belum Ada ID', 'Silakan masuk terlebih dahulu untuk mendapatkan ID Investor.', 'info');
+        window.navigateMenu = function(target) {
+            window.toggleDrawer(false);
+            if (target === 'terminal') {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else if (target === 'orderbook') {
+                document.getElementById('orderbook-bids')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            } else if (target === 'wallet') {
+                window.openWalletModal('DEPOSIT');
+            } else if (target === 'allocation') {
+                window.openModal('allocation-modal');
+            } else if (target === 'certificate') {
+                window.openModal('certificate-modal');
+            } else if (target === 'calculator') {
+                window.openModal('calculator-modal');
+                window.calculateProjection();
+            } else if (target === 'profile') {
+                window.openModal('profile-modal');
+            } else if (target === 'admin-requests') {
+                window.openModal('admin-requests-modal');
+            } else if (target === 'admin-ticker') {
+                const inp = document.getElementById('admin-ticker-input');
+                if (inp) inp.value = state.runningTexts.join('\n');
+                window.openModal('admin-ticker-modal');
+            }
+        };
+
+        window.setCurrency = function(curr) {
+            state.currency = curr;
+            ['IDR', 'USD', 'EUR'].forEach(c => {
+                const btn = document.getElementById(`curr-${c}`);
+                if (!btn) return;
+                btn.className = c === curr
+                    ? 'px-2 sm:px-2.5 py-1 rounded-lg bg-goldAccent text-emeraldDeep font-bold transition'
+                    : 'px-2 sm:px-2.5 py-1 rounded-lg text-gray-400 hover:text-creamText transition';
+            });
+            updateUI();
+            drawChart();
+        };
+
+        window.setTimeframe = function(tf) {
+            state.timeframe = tf;
+            document.querySelectorAll('.tf-btn').forEach(btn => {
+                if (btn.getAttribute('data-tf') === tf) {
+                    btn.className = 'tf-btn px-2 py-1 rounded-lg bg-goldAccent text-emeraldDeep font-bold transition';
+                } else {
+                    btn.className = 'tf-btn px-2 py-1 rounded-lg text-gray-400 hover:text-creamText transition';
+                }
+            });
+            seedInitialHistory();
+            updateUI();
+            drawChart();
+        };
+
+        window.toggleIndicator = function(key) {
+            state.indicators[key] = !state.indicators[key];
+            const maBtn = document.getElementById('ind-ma-btn');
+            const volBtn = document.getElementById('ind-vol-btn');
+            if (maBtn) {
+                maBtn.className = state.indicators.ma
+                    ? 'px-2.5 py-1 rounded-lg bg-goldAccent/20 text-goldLight border border-goldAccent/50 transition'
+                    : 'px-2.5 py-1 rounded-lg bg-emeraldDeep text-gray-400 border border-emeraldBorder transition';
+            }
+            if (volBtn) {
+                volBtn.className = state.indicators.vol
+                    ? 'px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 transition'
+                    : 'px-2.5 py-1 rounded-lg bg-emeraldDeep text-gray-400 border border-emeraldBorder transition';
+            }
+            drawChart();
+        };
+
+        window.adjustLot = function(delta) {
+            const inp = document.getElementById('order-lot');
+            if (!inp) return;
+            const next = Math.max(1, (parseInt(inp.value, 10) || 1) + delta);
+            inp.value = next;
+            window.updateOrderEstimate();
+        };
+
+        window.updateOrderEstimate = function() {
+            const inp = document.getElementById('order-lot');
+            const est = document.getElementById('order-estimate');
+            if (!inp || !est) return;
+            const lots = Math.max(1, parseInt(inp.value, 10) || 1);
+            const totalIDR = lots * 100 * state.currentPriceIDR;
+            est.textContent = formatMoney(totalIDR);
+        };
+
+        window.openTradeModal = function(side) {
+            if (!state.user) {
+                showToast('Login Diperlukan', 'Silakan masuk sebagai Investor atau Admin untuk bertransaksi saham.', 'gold');
+                window.openModal('auth-modal');
                 return;
             }
-            const temp = document.createElement('textarea');
+            state.pendingSide = side;
+            const lots = Math.max(1, parseInt(document.getElementById('order-lot')?.value, 10) || 1);
+            const shares = lots * 100;
+            const totalIDR = shares * state.currentPriceIDR;
+
+            document.getElementById('trade-modal-title').textContent = side === 'BUY' ? 'Konfirmasi Pembelian Saham' : 'Konfirmasi Penjualan Saham';
+            const typeEl = document.getElementById('modal-order-type');
+            typeEl.textContent = side === 'BUY' ? 'BELI (AKUMULASI)' : 'JUAL (LIKUIDASI)';
+            typeEl.className = `font-mono font-bold ${side === 'BUY' ? 'text-emerald-400' : 'text-rose-400'}`;
+            document.getElementById('modal-order-lot').textContent = `${lots} Lot (${shares.toLocaleString('id-ID')} Lembar)`;
+            document.getElementById('modal-order-price').textContent = formatMoney(state.currentPriceIDR);
+            document.getElementById('modal-order-total').textContent = formatMoney(totalIDR);
+            window.openModal('trade-modal');
+        };
+
+        window.executeTrade = async function() {
+            if (!state.user) return;
+            const lots = Math.max(1, parseInt(document.getElementById('order-lot')?.value, 10) || 1);
+            const shares = lots * 100;
+            const totalIDR = shares * state.currentPriceIDR;
+            const side = state.pendingSide;
+
+            if (side === 'BUY') {
+                if (state.cashIDR < totalIDR) {
+                    showToast('Saldo Tidak Mencukupi', 'Silakan ajukan Deposit atau Transfer saldo terlebih dahulu.', 'error');
+                    return;
+                }
+                const prevTotalCost = state.shares * (state.avgCostIDR > 0 ? state.avgCostIDR : state.currentPriceIDR);
+                const newTotalShares = state.shares + shares;
+                state.avgCostIDR = newTotalShares > 0 ? ((prevTotalCost + totalIDR) / newTotalShares) : state.currentPriceIDR;
+                state.cashIDR -= totalIDR;
+                state.shares = newTotalShares;
+                state.buyPressure += Math.min(8, lots * 0.8 + 1.2);
+                const stepImpact = Math.max(1, Math.min(8, Math.round(lots * 0.7) + (Math.random() < 0.65 ? 1 : 0)));
+                state.currentPriceIDR += stepImpact;
+            } else {
+                if (state.shares < shares) {
+                    showToast('Kepemilikan Tidak Cukup', `Anda hanya memiliki ${state.shares} lembar saham NJMS.`, 'error');
+                    return;
+                }
+                state.shares -= shares;
+                if (state.shares === 0) {
+                    state.avgCostIDR = 0;
+                }
+                state.cashIDR += totalIDR;
+                state.sellPressure += Math.min(8, lots * 0.8 + 1.2);
+                const stepDrop = Math.max(1, Math.min(7, Math.round(lots * 0.6)));
+                state.currentPriceIDR = Math.max(50, state.currentPriceIDR - stepDrop);
+            }
+
+            state.highPriceIDR = Math.max(state.highPriceIDR, state.currentPriceIDR);
+            state.lowPriceIDR = Math.min(state.lowPriceIDR, state.currentPriceIDR);
+            state.history.push({ time: new Date(), price: state.currentPriceIDR, volume: lots * 12 });
+            if (state.history.length > 60) state.history.shift();
+
+            window.closeModal('trade-modal');
+            updateUI();
+            drawChart();
+
+            if (state.db) {
+                try {
+                    const invRef = doc(state.db, 'artifacts', 'najmushshaghir-exchange', 'public', 'data', 'investors', state.user.uid);
+                    await setDoc(invRef, {
+                        cashIDR: state.cashIDR,
+                        shares: state.shares,
+                        avgCostIDR: state.avgCostIDR,
+                        updatedAt: Date.now()
+                    }, { merge: true });
+                } catch (_) {}
+            }
+
+            await pushMarketUpdate();
+            await recordLiveActivity({
+                type: side,
+                actor: state.investorCode || state.user.displayName || 'Investor',
+                detail: `${side === 'BUY' ? 'Membeli' : 'Menjual'} ${lots} Lot (${shares} lbr) @ ${formatMoney(state.currentPriceIDR, 'IDR')}`
+            });
+
+            showToast(
+                side === 'BUY' ? 'Pembelian Berhasil' : 'Penjualan Berhasil',
+                `${lots} Lot (${shares} Lembar) NJMS telah dieksekusi.`,
+                'success'
+            );
+        };
+
+        window.triggerSupportBoost = async function() {
+            if (!state.user) {
+                showToast('Login Diperlukan', 'Masuk terlebih dahulu untuk memberikan dukungan (+Rp 1/klik).', 'gold');
+                window.openModal('auth-modal');
+                return;
+            }
+            state.supportClicks += 1;
+            state.currentPriceIDR += 1;
+            state.highPriceIDR = Math.max(state.highPriceIDR, state.currentPriceIDR);
+            state.buyPressure += 1.5;
+
+            state.history.push({ time: new Date(), price: state.currentPriceIDR, volume: 15 });
+            if (state.history.length > 60) state.history.shift();
+
+            updateUI();
+            drawChart();
+
+            await pushMarketUpdate();
+            await recordLiveActivity({
+                type: 'SUPPORT',
+                actor: state.investorCode || state.user.displayName || 'Pendukung',
+                detail: `Menekan Dukung (+Rp 1) • Harga kini ${formatMoney(state.currentPriceIDR, 'IDR')}`
+            });
+            showToast('Terima Kasih Atas Dukungan Anda', `Harga saham NJMS naik +Rp 1 menjadi ${formatMoney(state.currentPriceIDR, 'IDR')}.`, 'gold');
+        };
+
+        window.copyInvestorId = function() {
+            if (!state.investorCode) {
+                showToast('Belum Masuk', 'Masuk akun terlebih dahulu untuk melihat ID Investor Anda.', 'info');
+                return;
+            }
+            const temp = document.createElement('input');
             temp.value = state.investorCode;
             document.body.appendChild(temp);
             temp.select();
-            try {
-                document.execCommand('copy');
-                showToast('ID Tersalin', `ID Investor ${state.investorCode} telah disalin ke papan klip.`, 'success');
-            } catch (_) {
-                showToast('Gagal Menyalin', 'Salin ID secara manual.', 'error');
-            }
+            document.execCommand('copy');
             document.body.removeChild(temp);
+            showToast('ID Disalin', `ID Investor ${state.investorCode} berhasil disalin ke papan klip.`, 'success');
         };
 
-        function showToast(title, message, variant = 'info') {
-            const container = document.getElementById('toast-container');
-            if (!container) return;
-            const borderMap = {
-                success: 'border-emerald-500/60',
-                error: 'border-rose-500/60',
-                gold: 'border-goldAccent',
-                info: 'border-emeraldBorder'
-            };
-            const titleMap = {
-                success: 'text-emerald-400',
-                error: 'text-rose-400',
-                gold: 'text-goldLight',
-                info: 'text-goldAccent'
-            };
-            const toast = document.createElement('div');
-            toast.className = `pointer-events-auto bg-emeraldSurface/95 backdrop-blur-md border ${borderMap[variant] || borderMap.info} rounded-2xl p-3.5 shadow-2xl animate-slide-up`;
-            toast.innerHTML = `
-                <p class="font-mono font-bold text-xs ${titleMap[variant] || titleMap.info}">${escapeHtml(title)}</p>
-                <p class="text-xs text-gray-200 mt-0.5 leading-relaxed">${escapeHtml(message)}</p>
-            `;
-            container.appendChild(toast);
-            setTimeout(() => {
-                toast.classList.add('opacity-0', 'transition-opacity', 'duration-300');
-                setTimeout(() => toast.remove(), 300);
-            }, 3600);
-        }
+        window.switchAuthTab = function(tab) {
+            const tabInv = document.getElementById('tab-investor');
+            const tabAdm = document.getElementById('tab-admin');
+            const panInv = document.getElementById('panel-investor');
+            const panAdm = document.getElementById('panel-admin');
+            if (tab === 'investor') {
+                tabInv.className = 'flex-1 py-2 text-xs font-mono font-bold rounded-lg bg-goldAccent text-emeraldDeep transition';
+                tabAdm.className = 'flex-1 py-2 text-xs font-mono font-bold rounded-lg text-gray-400 hover:text-creamText transition';
+                panInv.classList.remove('hidden');
+                panAdm.classList.add('hidden');
+            } else {
+                tabAdm.className = 'flex-1 py-2 text-xs font-mono font-bold rounded-lg bg-goldAccent text-emeraldDeep transition';
+                tabInv.className = 'flex-1 py-2 text-xs font-mono font-bold rounded-lg text-gray-400 hover:text-creamText transition';
+                panAdm.classList.remove('hidden');
+                panInv.classList.add('hidden');
+            }
+        };
 
-        function escapeHtml(str) {
-            return String(str || '')
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#39;');
-        }
+        window.toggleAdminPassword = function() {
+            const inp = document.getElementById('admin-password');
+            const openIcon = document.getElementById('eye-icon-open');
+            const closedIcon = document.getElementById('eye-icon-closed');
+            if (!inp) return;
+            if (inp.type === 'password') {
+                inp.type = 'text';
+                openIcon?.classList.add('hidden');
+                closedIcon?.classList.remove('hidden');
+            } else {
+                inp.type = 'password';
+                openIcon?.classList.remove('hidden');
+                closedIcon?.classList.add('hidden');
+            }
+        };
 
-        window.addEventListener('resize', () => {
-            resizeCanvas();
+        window.loginWithGoogle = async function() {
+            if (!state.auth) return;
+            try {
+                const provider = new GoogleAuthProvider();
+                provider.setCustomParameters({ prompt: 'select_account' });
+                const result = await signInWithPopup(state.auth, provider);
+                if (result && result.user) {
+                    window.closeModal('auth-modal');
+                    showToast('Berhasil Masuk', `Selamat datang, ${result.user.displayName || 'Investor NJMS'}!`, 'success');
+                }
+            } catch (err) {
+                if (err.code === 'auth/popup-blocked' || err.code === 'auth/cancelled-popup-request') {
+                    try {
+                        const provider = new GoogleAuthProvider();
+                        await signInWithRedirect(state.auth, provider);
+                    } catch (redirErr) {
+                        showToast('Gagal Masuk Google', redirErr.message || 'Silakan coba lagi.', 'error');
+                    }
+                } else {
+                    showToast('Gagal Masuk Google', err.message || 'Terjadi kendala otentikasi.', 'error');
+                }
+            }
+        };
+
+        window.loginAdmin = async function(e) {
+            e.preventDefault();
+            if (!state.auth) return;
+            const email = document.getElementById('admin-email')?.value.trim();
+            const pass = document.getElementById('admin-password')?.value;
+            try {
+                const cred = await signInWithEmailAndPassword(state.auth, email, pass);
+                if (cred && cred.user) {
+                    state.isAdmin = true;
+                    window.closeModal('auth-modal');
+                    showToast('Login Admin Berhasil', 'Akses panel administrator telah diaktifkan.', 'success');
+                }
+            } catch (err) {
+                showToast('Gagal Masuk Admin', err.message || 'Email atau kata sandi tidak valid.', 'error');
+            }
+        };
+
+        window.logoutAccount = async function() {
+            if (!state.auth) return;
+            try {
+                await signOut(state.auth);
+                state.user = null;
+                state.isAdmin = false;
+                state.investorCode = null;
+                state.cashIDR = 0;
+                state.shares = 0;
+                state.avgCostIDR = 0;
+                document.getElementById('admin-drawer-section')?.classList.add('hidden');
+                updateUI();
+                showToast('Keluar Sesi', 'Anda telah keluar dari akun bursa.', 'info');
+            } catch (_) {}
+        };
+
+        window.openWalletModal = function(tab = 'DEPOSIT') {
+            if (!state.user) {
+                showToast('Login Diperlukan', 'Silakan masuk terlebih dahulu untuk mengakses Deposit, Withdraw, atau Transfer.', 'gold');
+                window.openModal('auth-modal');
+                return;
+            }
+            window.switchWalletTab(tab);
+            const depInp = document.getElementById('deposit-account-id');
+            const wdInp = document.getElementById('withdraw-account-id');
+            if (depInp && state.investorCode) depInp.value = state.investorCode;
+            if (wdInp && state.investorCode) wdInp.value = state.investorCode;
+            window.openModal('wallet-modal');
+        };
+
+        window.switchWalletTab = function(tab) {
+            state.walletTab = tab;
+            const tabs = ['DEPOSIT', 'WITHDRAW', 'TRANSFER'];
+            tabs.forEach(t => {
+                const btn = document.getElementById(`tab-wallet-${t.toLowerCase()}`);
+                const frm = document.getElementById(`form-wallet-${t.toLowerCase()}`);
+                if (btn) {
+                    btn.className = t === tab
+                        ? 'py-2 text-[11px] font-mono font-bold rounded-lg bg-goldAccent text-emeraldDeep transition'
+                        : 'py-2 text-[11px] font-mono font-bold rounded-lg text-gray-400 hover:text-creamText transition';
+                }
+                if (frm) {
+                    if (t === tab) frm.classList.remove('hidden');
+                    else frm.classList.add('hidden');
+                }
+            });
+        };
+
+        window.submitWalletRequest = async function(e, type) {
+            e.preventDefault();
+            if (!state.user || !state.db) return;
+            const isDep = type === 'DEPOSIT';
+            const accountId = document.getElementById(isDep ? 'deposit-account-id' : 'withdraw-account-id')?.value.trim().toUpperCase();
+            const amountIDR = Math.round(Number(document.getElementById(isDep ? 'deposit-amount' : 'withdraw-amount')?.value || 0));
+            const note = document.getElementById(isDep ? 'deposit-note' : 'withdraw-note')?.value.trim();
+
+            if (amountIDR < 1000) {
+                showToast('Nominal Tidak Valid', 'Minimal pengajuan adalah Rp 1.000.', 'error');
+                return;
+            }
+            if (!isDep && amountIDR > state.cashIDR) {
+                showToast('Saldo Tidak Cukup', 'Nominal penarikan melebihi saldo kas utama Anda.', 'error');
+                return;
+            }
+
+            try {
+                const reqCol = collection(state.db, 'artifacts', 'najmushshaghir-exchange', 'public', 'data', 'wallet_requests');
+                await addDoc(reqCol, {
+                    type,
+                    uid: state.user.uid,
+                    accountId: accountId || state.investorCode,
+                    investorName: state.user.displayName || state.user.email || 'Investor NJMS',
+                    amountIDR,
+                    note,
+                    status: 'PENDING',
+                    createdAt: Date.now()
+                });
+                e.target.reset();
+                showToast('Pengajuan Terkirim', `Permintaan ${type} sebesar ${formatMoney(amountIDR, 'IDR')} menunggu persetujuan Admin.`, 'success');
+            } catch (err) {
+                showToast('Gagal Mengirim', err.message || 'Terjadi gangguan jaringan.', 'error');
+            }
+        };
+
+        window.processWalletRequest = async function(reqId, decision) {
+            if (!state.isAdmin || !state.db) return;
+            const reqItem = state.allRequests.find(r => r.id === reqId);
+            if (!reqItem || reqItem.status !== 'PENDING') return;
+
+            try {
+                const reqRef = doc(state.db, 'artifacts', 'najmushshaghir-exchange', 'public', 'data', 'wallet_requests', reqId);
+                if (decision === 'APPROVED') {
+                    const invRef = doc(state.db, 'artifacts', 'najmushshaghir-exchange', 'public', 'data', 'investors', reqItem.uid);
+                    const invSnap = await getDoc(invRef);
+                    const curCash = invSnap.exists() ? Number(invSnap.data().cashIDR || 0) : 0;
+                    if (reqItem.type === 'WITHDRAW' && curCash < reqItem.amountIDR) {
+                        showToast('Saldo Investor Kurang', 'Saldo investor saat ini tidak mencukupi untuk penarikan.', 'error');
+                        return;
+                    }
+                    const nextCash = reqItem.type === 'DEPOSIT'
+                        ? curCash + reqItem.amountIDR
+                        : Math.max(0, curCash - reqItem.amountIDR);
+                    await setDoc(invRef, { cashIDR: nextCash, updatedAt: Date.now() }, { merge: true });
+                }
+                await updateDoc(reqRef, { status: decision, processedAt: Date.now() });
+                showToast(
+                    decision === 'APPROVED' ? 'Pengajuan Disetujui' : 'Pengajuan Ditolak',
+                    `Permintaan ${reqItem.type} (${reqItem.accountId}) telah diperbarui.`,
+                    decision === 'APPROVED' ? 'success' : 'info'
+                );
+            } catch (err) {
+                showToast('Gagal Memproses', err.message || 'Tidak dapat memperbarui data.', 'error');
+            }
+        };
+
+        window.lookupRecipientPreview = async function() {
+            const targetCode = document.getElementById('transfer-target-id')?.value.trim().toUpperCase();
+            const prevEl = document.getElementById('transfer-recipient-preview');
+            if (!prevEl || !state.db) return;
+            if (!targetCode || targetCode.length < 6) {
+                prevEl.textContent = 'Masukkan ID tujuan untuk memverifikasi akun penerima.';
+                prevEl.className = 'text-[11px] font-mono text-gray-400 mt-1';
+                return;
+            }
+            if (targetCode === state.investorCode) {
+                prevEl.textContent = 'Tidak dapat mentransfer ke ID akun sendiri.';
+                prevEl.className = 'text-[11px] font-mono text-rose-400 mt-1';
+                return;
+            }
+            try {
+                const invCol = collection(state.db, 'artifacts', 'najmushshaghir-exchange', 'public', 'data', 'investors');
+                const snap = await getDocs(invCol);
+                let found = null;
+                snap.forEach(d => {
+                    const data = d.data();
+                    if ((data.investorCode || '').toUpperCase() === targetCode) {
+                        found = { uid: d.id, ...data };
+                    }
+                });
+                if (found) {
+                    prevEl.textContent = `Akun Ditemukan: ${found.displayName || 'Investor NJMS'} (${found.investorCode})`;
+                    prevEl.className = 'text-[11px] font-mono text-emerald-400 mt-1';
+                } else {
+                    prevEl.textContent = 'ID Investor tidak ditemukan. Pastikan kode ID benar.';
+                    prevEl.className = 'text-[11px] font-mono text-amber-300 mt-1';
+                }
+            } catch (_) {}
+        };
+
+        window.submitPeerTransfer = async function(e) {
+            e.preventDefault();
+            if (!state.user || !state.db) return;
+            const targetCode = document.getElementById('transfer-target-id')?.value.trim().toUpperCase();
+            const amountIDR = Math.round(Number(document.getElementById('transfer-amount')?.value || 0));
+            const note = document.getElementById('transfer-note')?.value.trim();
+
+            if (!targetCode || targetCode === state.investorCode) {
+                showToast('ID Tujuan Tidak Valid', 'Masukkan ID Investor penerima yang berbeda dari akun Anda.', 'error');
+                return;
+            }
+            if (amountIDR < 1000 || amountIDR > state.cashIDR) {
+                showToast('Saldo Tidak Mencukupi', 'Periksa nominal transfer dan pastikan saldo kas Anda mencukupi.', 'error');
+                return;
+            }
+
+            try {
+                const invCol = collection(state.db, 'artifacts', 'najmushshaghir-exchange', 'public', 'data', 'investors');
+                const snap = await getDocs(invCol);
+                let recipient = null;
+                snap.forEach(d => {
+                    const data = d.data();
+                    if ((data.investorCode || '').toUpperCase() === targetCode) {
+                        recipient = { uid: d.id, ...data };
+                    }
+                });
+
+                if (!recipient) {
+                    showToast('Akun Tidak Ditemukan', `ID Investor ${targetCode} belum terdaftar.`, 'error');
+                    return;
+                }
+
+                const senderRef = doc(state.db, 'artifacts', 'najmushshaghir-exchange', 'public', 'data', 'investors', state.user.uid);
+                const recipRef = doc(state.db, 'artifacts', 'najmushshaghir-exchange', 'public', 'data', 'investors', recipient.uid);
+
+                const newSenderCash = Math.max(0, state.cashIDR - amountIDR);
+                const newRecipCash = Math.max(0, Number(recipient.cashIDR || 0) + amountIDR);
+
+                await setDoc(senderRef, { cashIDR: newSenderCash, updatedAt: Date.now() }, { merge: true });
+                await setDoc(recipRef, { cashIDR: newRecipCash, updatedAt: Date.now() }, { merge: true });
+
+                const reqCol = collection(state.db, 'artifacts', 'najmushshaghir-exchange', 'public', 'data', 'wallet_requests');
+                await addDoc(reqCol, {
+                    type: 'TRANSFER',
+                    uid: state.user.uid,
+                    recipientUid: recipient.uid,
+                    accountId: `${state.investorCode} -> ${recipient.investorCode}`,
+                    amountIDR,
+                    note: note || `Transfer ke ${recipient.investorCode}`,
+                    status: 'COMPLETED',
+                    createdAt: Date.now()
+                });
+
+                state.cashIDR = newSenderCash;
+                updateUI();
+                e.target.reset();
+                showToast('Transfer Berhasil', `${formatMoney(amountIDR, 'IDR')} telah dikirim ke ${recipient.investorCode}.`, 'success');
+            } catch (err) {
+                showToast('Transfer Gagal', err.message || 'Terjadi kesalahan saat memproses transfer.', 'error');
+            }
+        };
+
+        window.calculateProjection = function() {
+            const lots = Math.max(1, parseInt(document.getElementById('calc-lot')?.value, 10) || 1);
+            const target = Math.max(1, parseInt(document.getElementById('calc-target')?.value, 10) || state.currentPriceIDR);
+            const initial = lots * 100 * state.currentPriceIDR;
+            const projected = lots * 100 * target;
+            const gain = initial > 0 ? (((projected - initial) / initial) * 100) : 0;
+
+            document.getElementById('calc-initial').textContent = formatMoney(initial, 'IDR');
+            document.getElementById('calc-projected').textContent = formatMoney(projected, 'IDR');
+            const gainEl = document.getElementById('calc-gain');
+            gainEl.textContent = `${gain >= 0 ? '+' : ''}${gain.toFixed(2)}%`;
+            gainEl.className = `font-bold ${gain >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+        };
+
+        window.saveRunningTextAdmin = async function() {
+            if (!state.isAdmin) return;
+            const raw = document.getElementById('admin-ticker-input')?.value || '';
+            const lines = raw.split('\n').map(l => l.trim()).filter(Boolean);
+            if (lines.length === 0) {
+                showToast('Teks Kosong', 'Masukkan minimal satu baris teks informasi.', 'error');
+                return;
+            }
+            state.runningTexts = lines;
+            renderRunningText();
+            await pushMarketUpdate();
+            window.closeModal('admin-ticker-modal');
+            showToast('Running Text Diperbarui', 'Pengumuman baru telah diterbitkan ke seluruh pengunjung.', 'success');
+        };
+
+        async function initApp() {
+            // Splash screen progress animation
+            const splash = document.getElementById('splash-screen');
+            const bar = document.getElementById('splash-progress');
+            let prog = 0;
+            const progTimer = setInterval(() => {
+                prog += 14;
+                if (bar) bar.style.width = `${Math.min(100, prog)}%`;
+                if (prog >= 100) {
+                    clearInterval(progTimer);
+                    setTimeout(() => {
+                        if (splash) {
+                            splash.style.opacity = '0';
+                            setTimeout(() => splash.classList.add('hidden'), 650);
+                        }
+                    }, 220);
+                }
+            }, 95);
+
+            renderRunningText();
+            seedInitialHistory();
+            bindChartEvents();
+            updateUI();
             drawChart();
-        });
 
-        window.addEventListener('DOMContentLoaded', () => {
-            setupChartInteraction();
-            initApp();
-            setInterval(tickMarket, 1800);
-        });
+            try {
+                const firebaseConfig = _resolveEnvConfig();
+                const app = initializeApp(firebaseConfig);
+                state.auth = getAuth(app);
+                state.db = getFirestore(app);
+                state.marketDocRef = doc(state.db, 'artifacts', 'najmushshaghir-exchange', 'public', 'data', 'market_state', 'njms_live');
+
+                await fetchDailyExchangeRates();
+
+                try {
+                    await getRedirectResult(state.auth);
+                } catch (_) {}
+
+                onAuthStateChanged(state.auth, async (user) => {
+                    state.user = user;
+                    const authBtn = document.getElementById('header-auth-btn');
+                    const authLbl = document.getElementById('header-auth-label');
+                    const guestBanner = document.getElementById('guest-readonly-banner');
+
+                    if (user) {
+                        if (authLbl) authLbl.textContent = 'Keluar';
+                        if (authBtn) authBtn.onclick = () => window.logoutAccount();
+                        if (guestBanner) guestBanner.classList.add('hidden');
+                        await loadUserAccountData(user);
+                    } else {
+                        if (authLbl) authLbl.textContent = 'Masuk';
+                        if (authBtn) authBtn.onclick = () => window.openModal('auth-modal');
+                        if (guestBanner) guestBanner.classList.remove('hidden');
+                        updateUI();
+                    }
+                });
+
+                onSnapshot(state.marketDocRef, (docSnap) => {
+                    if (docSnap.exists()) {
+                        const data = docSnap.data();
+                        if (typeof data.currentPriceIDR === 'number') state.currentPriceIDR = Math.max(50, Math.round(data.currentPriceIDR));
+                        if (typeof data.highPriceIDR === 'number') state.highPriceIDR = Math.max(state.currentPriceIDR, Math.round(data.highPriceIDR));
+                        if (typeof data.lowPriceIDR === 'number') state.lowPriceIDR = Math.min(state.currentPriceIDR, Math.round(data.lowPriceIDR));
+                        if (typeof data.supportClicks === 'number') state.supportClicks = Math.max(0, Math.round(data.supportClicks));
+                        if (typeof data.buyPressure === 'number') state.buyPressure = data.buyPressure;
+                        if (typeof data.sellPressure === 'number') state.sellPressure = data.sellPressure;
+                        if (Array.isArray(data.runningTexts) && data.runningTexts.length > 0) {
+                            state.runningTexts = data.runningTexts;
+                            renderRunningText();
+                        }
+
+                        if (Array.isArray(data.sharedSeries) && data.sharedSeries.length >= 2) {
+                            const cfg = TIMEFRAME_CONFIG[state.timeframe] || TIMEFRAME_CONFIG['1M'];
+                            const nowMs = Date.now();
+                            const len = data.sharedSeries.length;
+                            state.history = data.sharedSeries.map((pt, idx) => {
+                                const isLast = idx === len - 1;
+                                const fallbackTime = nowMs - (len - 1 - idx) * cfg.stepMs;
+                                const pointTime = state.timeframe === '1M'
+                                    ? new Date(pt.t || fallbackTime)
+                                    : new Date(fallbackTime);
+                                return {
+                                    time: pointTime,
+                                    price: isLast ? state.currentPriceIDR : Math.max(50, Math.round(pt.p || state.currentPriceIDR)),
+                                    volume: Math.max(1, Math.round((pt.v || 10) * Math.sqrt(cfg.volMult)))
+                                };
+                            });
+                        } else if (state.history.length > 0) {
+                            state.history[state.history.length - 1].price = state.currentPriceIDR;
+                        }
+
+                        updateUI();
+                        drawChart();
+                    }
+                }, (err) => {
+                    console.warn('Pemantauan harga pasar:', err);
+                });
+
+                listenToLiveFeed();
+                listenToWalletRequests();
+            } catch (err) {
+                console.warn('Inisialisasi layanan cloud:', err);
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', initApp);
     </script>
 </body>
 </html>
